@@ -1,8 +1,11 @@
 <script setup lang="ts">
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
+const appBaseURL = useRuntimeConfig().app.baseURL
 
 const isFrench = computed(() => locale.value === 'fr')
+const englishPath = appBaseURL
+const frenchPath = `${appBaseURL}fr`
 const features = computed(() => [
   { icon: 'i-lucide-key-round', title: t('features.choice.title'), description: t('features.choice.description') },
   { icon: 'i-lucide-shield-check', title: t('features.privacy.title'), description: t('features.privacy.description') },
@@ -17,9 +20,7 @@ const steps = computed(() => [
 useHead(() => ({
   htmlAttrs: { lang: locale.value },
   link: [
-    { rel: 'icon', type: 'image/png', href: '/entrevoix-waveform.png' },
-    { rel: 'alternate', hreflang: 'en', href: localePath('/', 'en') },
-    { rel: 'alternate', hreflang: 'fr', href: localePath('/', 'fr') }
+    { rel: 'icon', type: 'image/png', href: '/entrevoix-waveform.png' }
   ]
 }))
 
@@ -51,7 +52,8 @@ useSeoMeta({
         </NuxtLink>
         <div class="flex items-center gap-1">
           <UButton
-            :to="localePath('/', 'en')"
+            :href="englishPath"
+            external
             :variant="isFrench ? 'ghost' : 'soft'"
             color="neutral"
             size="sm"
@@ -59,7 +61,8 @@ useSeoMeta({
             EN
           </UButton>
           <UButton
-            :to="localePath('/', 'fr')"
+            :href="frenchPath"
+            external
             :variant="isFrench ? 'soft' : 'ghost'"
             color="neutral"
             size="sm"
