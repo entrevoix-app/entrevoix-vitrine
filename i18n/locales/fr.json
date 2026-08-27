@@ -4,7 +4,9 @@
     "description": "Une application de dictée vocale respectueuse de la vie privée pour macOS, avec iOS et iPadOS en cours de développement."
   },
   "nav": {
-    "github": "Voir Entrevoix sur GitHub"
+    "github": "Voir Entrevoix sur GitHub",
+    "switchToEnglish": "Passer en anglais",
+    "switchToFrench": "Passer en français"
   },
   "hero": {
     "eyebrow": "Dictée vocale pour plateformes Apple",

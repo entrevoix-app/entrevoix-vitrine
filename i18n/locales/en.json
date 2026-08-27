@@ -4,7 +4,9 @@
     "description": "A privacy-conscious voice dictation app for macOS, with iOS and iPadOS in development."
   },
   "nav": {
-    "github": "Visit Entrevoix on GitHub"
+    "github": "Visit Entrevoix on GitHub",
+    "switchToEnglish": "Switch to English",
+    "switchToFrench": "Switch to French"
   },
   "hero": {
     "eyebrow": "Voice dictation for Apple platforms",

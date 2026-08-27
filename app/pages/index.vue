@@ -1,11 +1,14 @@
 <script setup lang="ts">
+import { getLocalizedAppPath, getLocalizedCanonicalUrl, type LocaleCode } from '~/utils/localized-routes'
+
 const { t, locale } = useI18n()
-const localePath = useLocalePath()
 const appBaseURL = useRuntimeConfig().app.baseURL
+const siteUrl = useRuntimeConfig().public.siteUrl
 
 const isFrench = computed(() => locale.value === 'fr')
-const englishPath = appBaseURL
-const frenchPath = `${appBaseURL}fr`
+const currentLocale = computed<LocaleCode>(() => isFrench.value ? 'fr' : 'en')
+const englishPath = getLocalizedAppPath('home', 'en', appBaseURL)
+const frenchPath = getLocalizedAppPath('home', 'fr', appBaseURL)
 const features = computed(() => [
   { icon: 'i-lucide-key-round', title: t('features.choice.title'), description: t('features.choice.description') },
   { icon: 'i-lucide-shield-check', title: t('features.privacy.title'), description: t('features.privacy.description') },
@@ -20,7 +23,11 @@ const steps = computed(() => [
 useHead(() => ({
   htmlAttrs: { lang: locale.value },
   link: [
-    { rel: 'icon', type: 'image/png', href: '/entrevoix-waveform.png' }
+    { rel: 'icon', type: 'image/png', href: `${appBaseURL}entrevoix-waveform.png` },
+    { rel: 'canonical', href: getLocalizedCanonicalUrl('home', currentLocale.value, siteUrl) },
+    { rel: 'alternate', hreflang: 'en', href: getLocalizedCanonicalUrl('home', 'en', siteUrl) },
+    { rel: 'alternate', hreflang: 'fr', href: getLocalizedCanonicalUrl('home', 'fr', siteUrl) },
+    { rel: 'alternate', hreflang: 'x-default', href: getLocalizedCanonicalUrl('home', 'en', siteUrl) }
   ]
 }))
 
@@ -38,8 +45,8 @@ useSeoMeta({
   <div class="min-h-screen bg-default text-highlighted">
     <UContainer>
       <header class="flex items-center justify-between py-5 sm:py-6">
-        <NuxtLink
-          :to="localePath('/')"
+        <a
+          :href="isFrench ? frenchPath : englishPath"
           class="flex items-center gap-3 font-semibold tracking-tight"
         >
           <img
@@ -49,7 +56,7 @@ useSeoMeta({
             aria-hidden="true"
           >
           <span>Entrevoix</span>
-        </NuxtLink>
+        </a>
         <div class="flex items-center gap-1">
           <UButton
             :href="englishPath"
@@ -57,6 +64,8 @@ useSeoMeta({
             :variant="isFrench ? 'ghost' : 'soft'"
             color="neutral"
             size="sm"
+            :aria-label="t('nav.switchToEnglish')"
+            :aria-current="isFrench ? undefined : 'page'"
           >
             EN
           </UButton>
@@ -66,6 +75,8 @@ useSeoMeta({
             :variant="isFrench ? 'soft' : 'ghost'"
             color="neutral"
             size="sm"
+            :aria-label="t('nav.switchToFrench')"
+            :aria-current="isFrench ? 'page' : undefined"
           >
             FR
           </UButton>

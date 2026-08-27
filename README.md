@@ -22,7 +22,21 @@ npm run verify:static
 npm run preview
 ```
 
-The English site is served at `/`; its French equivalent is at `/fr`.
+The English site is served at `/`; its French equivalent is at `/fr/`. Both
+URLs always return a stable language: there is no browser-language redirect.
+
+## Localized routes and SEO
+
+English is the default international version and remains at the root. French
+routes use the `/fr/` prefix. The stable route mapping lives in
+`app/utils/localized-routes.ts`; use it for language selectors rather than
+deriving a URL by string replacement. This prevents translated slugs from
+breaking page-to-page language switching as the site gains new pages.
+
+Every localized page must have a self-referencing canonical plus reciprocal
+`hreflang="en"`, `hreflang="fr"`, and `hreflang="x-default"` links. Canonical
+URLs use the production GitHub Pages URL so generated pages have one
+unambiguous, indexable address per language.
 
 ## Release and deployment
 

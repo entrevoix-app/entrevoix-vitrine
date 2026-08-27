@@ -13,9 +13,15 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
+  runtimeConfig: {
+    public: {
+      siteUrl: 'https://entrevoix-app.github.io/entrevoix-vitrine'
+    }
+  },
+
   routeRules: {
     '/': { prerender: true },
-    '/fr': { prerender: true },
+    '/fr/': { prerender: true },
     '/404': { prerender: true }
   },
 
@@ -25,7 +31,7 @@ export default defineNuxtConfig({
     preset: 'github_pages',
     prerender: {
       crawlLinks: true,
-      routes: ['/', '/fr', '/404']
+      routes: ['/', '/fr/', '/404']
     }
   },
 
@@ -45,8 +51,8 @@ export default defineNuxtConfig({
     detectBrowserLanguage: false,
     langDir: 'locales',
     locales: [
-      { code: 'en', language: 'en-US', file: 'en.json' },
-      { code: 'fr', language: 'fr-FR', file: 'fr.json' }
+      { code: 'en', language: 'en', file: 'en.json' },
+      { code: 'fr', language: 'fr', file: 'fr.json' }
     ]
   }
 })
