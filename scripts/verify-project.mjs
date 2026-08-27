@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises'
 
 const packageJson = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'))
 const nuxtConfig = await readFile(new URL('../nuxt.config.ts', import.meta.url), 'utf8')
+const appConfig = await readFile(new URL('../app/app.config.ts', import.meta.url), 'utf8')
 const workflow = await readFile(new URL('../.github/workflows/release.yml', import.meta.url), 'utf8')
 
 const assertions = [
@@ -9,6 +10,7 @@ const assertions = [
   packageJson.dependencies['@nuxt/ui'] === '4.11.0',
   packageJson.dependencies['@nuxtjs/i18n'] === '10.6.0',
   packageJson.scripts.generate.includes('nuxt generate'),
+  appConfig.includes('primary: \'blue\''),
   nuxtConfig.includes('preset: \'github_pages\''),
   nuxtConfig.includes('defaultLocale: \'en\''),
   nuxtConfig.includes('strategy: \'prefix_except_default\''),
