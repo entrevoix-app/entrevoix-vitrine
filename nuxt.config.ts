@@ -22,6 +22,12 @@ export default defineNuxtConfig({
   routeRules: {
     '/': { prerender: true },
     '/fr/': { prerender: true },
+    '/voice-dictation-mac/': { prerender: true },
+    '/fr/dictee-vocale-mac/': { prerender: true },
+    '/privacy/': { prerender: true },
+    '/fr/confidentialite/': { prerender: true },
+    '/download/': { prerender: true },
+    '/fr/telecharger/': { prerender: true },
     '/404': { prerender: true }
   },
 
@@ -30,8 +36,18 @@ export default defineNuxtConfig({
   nitro: {
     preset: 'github_pages',
     prerender: {
-      crawlLinks: true,
-      routes: ['/', '/fr/', '/404']
+      crawlLinks: false,
+      routes: [
+        '/',
+        '/fr/',
+        '/voice-dictation-mac/',
+        '/fr/dictee-vocale-mac/',
+        '/privacy/',
+        '/fr/confidentialite/',
+        '/download/',
+        '/fr/telecharger/',
+        '/404'
+      ]
     }
   },
 

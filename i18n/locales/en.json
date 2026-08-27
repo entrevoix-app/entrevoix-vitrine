@@ -1,71 +1,120 @@
 {
   "seo": {
-    "title": "Entrevoix — Voice dictation that stays in your flow",
-    "description": "A privacy-conscious voice dictation app for macOS, with iOS and iPadOS in development."
+    "title": "Entrevoix — Private voice dictation for macOS",
+    "description": "Turn speech into text on your Mac with the transcription provider, endpoint, and delivery mode you choose.",
+    "macDictation": {
+      "title": "Voice dictation for Mac — Entrevoix",
+      "description": "A macOS menu-bar dictation app: use a shortcut, choose your provider, then insert or copy your cleaned transcript."
+    },
+    "privacy": {
+      "title": "Privacy in voice dictation — Entrevoix",
+      "description": "See exactly how Entrevoix handles API keys, temporary audio, local processing, and optional remote providers."
+    },
+    "download": {
+      "title": "Download Entrevoix for macOS",
+      "description": "Download Entrevoix from GitHub Releases, configure your dictation provider, and validate your first transcription."
+    }
   },
   "nav": {
+    "label": "Main navigation",
+    "macDictation": "For Mac",
+    "privacy": "Privacy",
+    "download": "Download",
     "github": "Visit Entrevoix on GitHub",
     "switchToEnglish": "Switch to English",
     "switchToFrench": "Switch to French"
   },
   "hero": {
-    "eyebrow": "Voice dictation for Apple platforms",
-    "title": "Let your ideas move as quickly as you can speak.",
-    "description": "Entrevoix is a privacy-conscious voice dictation app that lives quietly in your workflow. Choose how your voice is processed, then get back to what matters.",
-    "privacyCta": "How privacy works",
-    "githubCta": "Explore on GitHub",
-    "card": "Your voice. Your words. Your control."
+    "eyebrow": "Voice dictation for macOS",
+    "title": "Speak naturally. Keep control of where your words go.",
+    "description": "Entrevoix is a Mac dictation app for people who want a usable transcript without handing their workflow to a closed service. Choose the provider, endpoint, and output that fit your work.",
+    "downloadCta": "Download for macOS",
+    "learnCta": "Explore Mac dictation",
+    "card": "Your voice. Your provider. Your text."
+  },
+  "proof": {
+    "eyebrow": "A promise you can inspect",
+    "title": "The important choices stay visible.",
+    "account": { "title": "No Entrevoix account", "description": "There is no Entrevoix account system or server that receives your dictations." },
+    "provider": { "title": "Your provider, your endpoint", "description": "Use Apple Speech locally or configure OpenAI and compatible services yourself." },
+    "delivery": { "title": "Text where you need it", "description": "Copy a result or insert it into the active app when macOS accessibility access is available." }
   },
   "features": {
-    "eyebrow": "Built around your choices",
-    "title": "Dictation that respects your flow — and your privacy.",
-    "choice": {
-      "title": "Use providers you trust",
-      "description": "Choose Apple Speech, OpenAI, or compatible providers, endpoints, and models."
-    },
-    "privacy": {
-      "title": "Keep control of your data",
-      "description": "Secrets stay in Keychain and temporary audio is removed after each dictation."
-    },
-    "flow": {
-      "title": "Stay in the moment",
-      "description": "Trigger dictation, speak naturally, and insert or copy the result without breaking focus."
-    }
+    "eyebrow": "Built for a real workflow",
+    "title": "From spoken thought to useful text, without the detour.",
+    "shortcut": { "title": "Start from anywhere", "description": "Use a global push-to-talk or toggle shortcut while another app has focus." },
+    "cleanup": { "title": "Refine only when you choose", "description": "An optional text provider can improve a transcript. If cleanup fails, Entrevoix keeps the raw transcript." },
+    "delivery": { "title": "Deliver deliberately", "description": "Choose clipboard-only output or automatic insertion; secure fields always fall back to the clipboard." }
   },
   "how": {
     "eyebrow": "Simple by design",
     "title": "From thought to text in three steps.",
-    "description": "Entrevoix keeps the mechanics out of the way, while leaving every meaningful choice in your hands.",
+    "description": "The app handles the mechanics, while you retain the decisions that affect your voice and your text.",
     "steps": {
-      "capture": "Start dictation with your chosen shortcut and speak naturally.",
-      "transcribe": "Your selected provider turns the recording into text; optional cleanup can refine it.",
-      "deliver": "Insert the result into the active app or keep it ready on the clipboard."
-    }
-  },
-  "privacy": {
-    "eyebrow": "Privacy is a product feature",
-    "title": "No account. No server. No silent fallback.",
-    "description": "Entrevoix has no account system or service of its own. Remote audio and text are sent only to the endpoint you explicitly configure.",
-    "items": {
-      "keys": "API keys are stored in the macOS Keychain, never in logs.",
-      "audio": "Temporary recordings are deleted after transcription succeeds, fails, or is cancelled.",
-      "control": "Local options remain local; remote processing is always your decision."
+      "capture": "Press your shortcut and speak naturally.",
+      "transcribe": "Your chosen local or remote provider transcribes the temporary recording.",
+      "deliver": "Optionally refine the text, then copy it or insert it into the active app."
     }
   },
   "platforms": {
     "eyebrow": "Apple-native",
-    "title": "Built for the devices where your work happens.",
-    "description": "Entrevoix is available as a macOS menu-bar app. The iOS and iPadOS experience is actively taking shape.",
-    "macos": "macOS",
+    "title": "Available now for the Mac where you work.",
+    "description": "Entrevoix is a macOS menu-bar app. The iOS and iPadOS client is in active development and is not presented as a shipping dictation product yet.",
+    "macos": "macOS 26+",
     "ios": "iOS in development",
     "ipados": "iPadOS in development"
   },
-  "footer": {
-    "github": "GitHub"
+  "faq": {
+    "eyebrow": "Clear before you download",
+    "title": "Questions people should not have to guess at.",
+    "privacy": { "question": "Does Entrevoix send my audio to its own servers?", "answer": "No. Entrevoix has no account system or service of its own. Remote audio and text go only to an endpoint you explicitly configure." },
+    "local": { "question": "Can dictation stay on my Mac?", "answer": "Apple Speech can transcribe locally. Apple Foundation Models can improve text locally when available; remote processing is an explicit configuration choice." },
+    "price": { "question": "How much does Entrevoix cost?", "answer": "The app is distributed under the MIT License through GitHub Releases. A provider you configure may have its own terms or usage costs." }
   },
-  "notFound": {
-    "title": "Page not found",
-    "description": "The page you requested is not available.",
-    "cta": "Back to Entrevoix"
-  }
+  "finalCta": {
+    "title": "Make your first dictation a small, verifiable win.",
+    "description": "Download the current macOS release, use the built-in connection test, then dictate a short sentence before changing the rest of your workflow.",
+    "cta": "See the download steps"
+  },
+  "macDictation": {
+    "eyebrow": "Mac voice dictation, on your terms",
+    "title": "A menu-bar dictation app that fits around the app you already use.",
+    "intro": "Entrevoix lets you trigger dictation with a global shortcut, speak, and place the result into your current task. It is designed for the moment when switching tools or opening a web app would break your concentration.",
+    "resultTitle": "What happens after you speak",
+    "resultDescription": "A temporary 16 kHz WAV recording is sent only to your selected transcription provider. You can optionally run cleanup through a selected text provider, then copy or insert the resulting text.",
+    "resultItems": ["Push-to-talk and toggle shortcuts", "Local Apple Speech or OpenAI-compatible transcription", "Optional cleanup with a safe raw-transcript fallback", "Clipboard output or automatic insertion"],
+    "fitTitle": "Choose the setup that fits your work",
+    "fitDescription": "Use Apple Speech for a local transcription path, or configure an OpenAI-compatible provider and endpoint. Entrevoix does not silently substitute one for the other.",
+    "privacyCta": "Read the privacy details",
+    "downloadCta": "Download Entrevoix for macOS"
+  },
+  "privacyPage": {
+    "eyebrow": "Privacy, described precisely",
+    "title": "Your dictation is not a reason to create an account or a hidden data trail.",
+    "intro": "Entrevoix is a local macOS application. It does not operate a user account system or a server of its own. The choices below describe what happens before, during, and after a dictation.",
+    "facts": {
+      "keys": { "title": "API keys", "description": "Stored in the macOS Keychain, not in logs or UserDefaults." },
+      "audio": { "title": "Temporary audio", "description": "Created in the macOS temporary directory and deleted when transcription succeeds, fails, or is cancelled." },
+      "remote": { "title": "Remote processing", "description": "Audio and optional cleanup text are sent only to the endpoint you explicitly configure." },
+      "local": { "title": "Local processing", "description": "Apple Speech and Apple Foundation Models remain local and do not silently fall back to a remote model." }
+    },
+    "boundaryTitle": "What Entrevoix does and does not control",
+    "boundaryDescription": "When you choose a remote provider, its service and privacy terms apply to the content sent to its endpoint. Entrevoix makes that boundary explicit rather than hiding it behind its own account or proxy.",
+    "downloadCta": "Continue to download"
+  },
+  "downloadPage": {
+    "eyebrow": "Download and validate",
+    "title": "Get Entrevoix for macOS, then prove it works for your setup.",
+    "intro": "Releases are published on GitHub. GitHub provides an aggregated download count for a release asset; Entrevoix does not add personal usage telemetry to follow you after installation.",
+    "downloadCta": "Open the latest GitHub release",
+    "requirementsTitle": "Before you download",
+    "requirements": ["macOS 26 or later", "Microphone permission for recording", "Accessibility permission only if you want automatic insertion", "An API key only when your selected provider requires one"],
+    "firstTitle": "Your first successful dictation",
+    "firstSteps": ["Open Entrevoix and review the privacy model in the first-launch guide.", "Choose a transcription provider, then run the short connection test with a sentence you are comfortable processing.", "Choose a shortcut and delivery mode, then dictate a second short sentence into a non-secure text field."],
+    "measurementTitle": "A measurable path without surveillance",
+    "measurementDescription": "Use GitHub Releases’ public, aggregated asset-download count to assess acquisition. The connection test and first dictation give each person a visible success check, while the app deliberately avoids transmitting behavioral analytics.",
+    "sourceCta": "Inspect the source on GitHub"
+  },
+  "footer": { "label": "Footer navigation", "github": "GitHub" },
+  "notFound": { "title": "Page not found", "description": "The page you requested is not available.", "cta": "Back to Entrevoix" }
 }

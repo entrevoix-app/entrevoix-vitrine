@@ -38,6 +38,13 @@ Every localized page must have a self-referencing canonical plus reciprocal
 URLs use the production GitHub Pages URL so generated pages have one
 unambiguous, indexable address per language.
 
+The public journey has four localized page pairs: the home page, a targeted
+macOS dictation page, a privacy proof page, and a download/onboarding page.
+The latter sends visitors to the current GitHub Release and explains that
+release download counts are aggregate while the app itself deliberately has no
+usage telemetry. Keep `public/sitemap.xml`, `public/robots.txt`, the localized
+route map, and `scripts/verify-marketing-site.mjs` aligned when adding a page.
+
 ## Release and deployment
 
 The **Release and deploy GitHub Pages** workflow runs only from the Actions tab. Supply a SemVer version without `v` (for example `0.1.0`) and release notes. The workflow checks the current `main` branch, validates and generates the site, creates and pushes `v<version>`, creates the GitHub Release, then deploys `.output/public` to GitHub Pages.
