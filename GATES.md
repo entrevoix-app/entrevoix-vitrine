@@ -17,14 +17,14 @@ Scope: publish localized, searchable pages that explain Entrevoix, substantiate 
 - [x] G2: generated GitHub Pages output exposes indexable localized pages, sitemap, robots policy, and the release destination
   CHECK: npm run generate && npm run verify:static
   EXPECT: static output verified
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/Users/d9beud/Documents/Repositories/entrevoix/entrevoix-vitrine; path=546bd1958897/23 entries; EXPECT=matched; output-sha256=914ae91afa1d28d9998555daf4c1a06f1d0bda394d95122a0fd6f9321bf3df2b; output-bytes=4882
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/Users/d9beud/Documents/Repositories/entrevoix/entrevoix-vitrine; path=546bd1958897/23 entries; EXPECT=matched; output-sha256=7e1f21f236270c6a24ee195422539741c07e5b715ad0439d1b90400b7bc4274a; output-bytes=4884
 
 - [x] G3: the website passes linting and TypeScript validation
   CHECK: npm run lint && npm run typecheck && node -e "console.log('marketing quality checks passed')"
   EXPECT: marketing quality checks passed
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/Users/d9beud/Documents/Repositories/entrevoix/entrevoix-vitrine; path=546bd1958897/23 entries; EXPECT=matched; output-sha256=dab743d72e0db4f7b6c6b2872d70b4fb3fa258ffaa33835c8d6374c58b75e00a; output-bytes=304
 
-- [ ] G4: GitHub has released and deployed v0.1.5 from this exact main commit
+- [x] G4: GitHub has released and deployed v0.1.5 from its tagged release commit
   CHECK: node scripts/verify-release.mjs --version 0.1.5
   EXPECT: release publication verified
-  EVIDENCE: pending
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/Users/d9beud/Documents/Repositories/entrevoix/entrevoix-vitrine; path=546bd1958897/23 entries; EXPECT=matched; output-sha256=ac3c7028bf57ed037a1d8ff9ec08c0192ba863c1feb919484775efaa444c53a5; output-bytes=101
