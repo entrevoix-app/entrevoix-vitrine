@@ -1,0 +1,69 @@
+{
+  "seo": {
+    "title": "Entrevoix — La dictée vocale qui respecte votre élan",
+    "description": "Une application de dictée vocale respectueuse de la vie privée pour macOS, avec iOS et iPadOS en cours de développement."
+  },
+  "nav": {
+    "github": "Voir Entrevoix sur GitHub"
+  },
+  "hero": {
+    "eyebrow": "Dictée vocale pour plateformes Apple",
+    "title": "Laissez vos idées avancer aussi vite que votre voix.",
+    "description": "Entrevoix est une application de dictée vocale respectueuse de votre vie privée, qui s'intègre discrètement à votre manière de travailler. Vous choisissez le traitement de votre voix, puis vous restez concentré sur l'essentiel.",
+    "privacyCta": "Comprendre la confidentialité",
+    "githubCta": "Explorer sur GitHub",
+    "card": "Votre voix. Vos mots. Votre contrôle."
+  },
+  "features": {
+    "eyebrow": "Pensée autour de vos choix",
+    "title": "Une dictée qui respecte votre élan — et votre vie privée.",
+    "choice": {
+      "title": "Choisissez vos fournisseurs",
+      "description": "Utilisez Apple Speech, OpenAI ou des fournisseurs compatibles, avec vos propres endpoints et modèles."
+    },
+    "privacy": {
+      "title": "Gardez le contrôle de vos données",
+      "description": "Les secrets restent dans le Trousseau et les enregistrements temporaires sont supprimés après chaque dictée."
+    },
+    "flow": {
+      "title": "Restez dans votre élan",
+      "description": "Déclenchez la dictée, parlez naturellement, puis insérez ou copiez le résultat sans perdre le fil."
+    }
+  },
+  "how": {
+    "eyebrow": "Simple par conception",
+    "title": "De la pensée au texte en trois étapes.",
+    "description": "Entrevoix fait disparaître la mécanique, tout en vous laissant la main sur chaque choix important.",
+    "steps": {
+      "capture": "Démarrez la dictée avec le raccourci choisi et parlez naturellement.",
+      "transcribe": "Le fournisseur sélectionné transforme l'enregistrement en texte ; un nettoyage optionnel peut l'améliorer.",
+      "deliver": "Insérez le résultat dans l'application active ou gardez-le dans le presse-papiers."
+    }
+  },
+  "privacy": {
+    "eyebrow": "La confidentialité est une fonctionnalité",
+    "title": "Pas de compte. Pas de serveur. Pas de bascule silencieuse.",
+    "description": "Entrevoix ne possède ni système de compte ni service propre. L'audio et le texte distants sont envoyés uniquement vers l'endpoint que vous configurez explicitement.",
+    "items": {
+      "keys": "Les clés API sont stockées dans le Trousseau macOS, jamais dans les logs.",
+      "audio": "Les enregistrements temporaires sont supprimés après une transcription réussie, échouée ou annulée.",
+      "control": "Les options locales le restent ; tout traitement distant est votre décision."
+    }
+  },
+  "platforms": {
+    "eyebrow": "Natif Apple",
+    "title": "Pensé pour les appareils sur lesquels vous travaillez.",
+    "description": "Entrevoix est disponible comme application de barre des menus macOS. L'expérience iOS et iPadOS prend activement forme.",
+    "macos": "macOS",
+    "ios": "iOS en développement",
+    "ipados": "iPadOS en développement"
+  },
+  "footer": {
+    "github": "GitHub"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "description": "La page demandée n'est pas disponible.",
+    "cta": "Retour à Entrevoix"
+  }
+}

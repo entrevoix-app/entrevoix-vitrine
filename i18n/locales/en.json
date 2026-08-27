@@ -1,0 +1,69 @@
+{
+  "seo": {
+    "title": "Entrevoix — Voice dictation that stays in your flow",
+    "description": "A privacy-conscious voice dictation app for macOS, with iOS and iPadOS in development."
+  },
+  "nav": {
+    "github": "Visit Entrevoix on GitHub"
+  },
+  "hero": {
+    "eyebrow": "Voice dictation for Apple platforms",
+    "title": "Let your ideas move as quickly as you can speak.",
+    "description": "Entrevoix is a privacy-conscious voice dictation app that lives quietly in your workflow. Choose how your voice is processed, then get back to what matters.",
+    "privacyCta": "How privacy works",
+    "githubCta": "Explore on GitHub",
+    "card": "Your voice. Your words. Your control."
+  },
+  "features": {
+    "eyebrow": "Built around your choices",
+    "title": "Dictation that respects your flow — and your privacy.",
+    "choice": {
+      "title": "Use providers you trust",
+      "description": "Choose Apple Speech, OpenAI, or compatible providers, endpoints, and models."
+    },
+    "privacy": {
+      "title": "Keep control of your data",
+      "description": "Secrets stay in Keychain and temporary audio is removed after each dictation."
+    },
+    "flow": {
+      "title": "Stay in the moment",
+      "description": "Trigger dictation, speak naturally, and insert or copy the result without breaking focus."
+    }
+  },
+  "how": {
+    "eyebrow": "Simple by design",
+    "title": "From thought to text in three steps.",
+    "description": "Entrevoix keeps the mechanics out of the way, while leaving every meaningful choice in your hands.",
+    "steps": {
+      "capture": "Start dictation with your chosen shortcut and speak naturally.",
+      "transcribe": "Your selected provider turns the recording into text; optional cleanup can refine it.",
+      "deliver": "Insert the result into the active app or keep it ready on the clipboard."
+    }
+  },
+  "privacy": {
+    "eyebrow": "Privacy is a product feature",
+    "title": "No account. No server. No silent fallback.",
+    "description": "Entrevoix has no account system or service of its own. Remote audio and text are sent only to the endpoint you explicitly configure.",
+    "items": {
+      "keys": "API keys are stored in the macOS Keychain, never in logs.",
+      "audio": "Temporary recordings are deleted after transcription succeeds, fails, or is cancelled.",
+      "control": "Local options remain local; remote processing is always your decision."
+    }
+  },
+  "platforms": {
+    "eyebrow": "Apple-native",
+    "title": "Built for the devices where your work happens.",
+    "description": "Entrevoix is available as a macOS menu-bar app. The iOS and iPadOS experience is actively taking shape.",
+    "macos": "macOS",
+    "ios": "iOS in development",
+    "ipados": "iPadOS in development"
+  },
+  "footer": {
+    "github": "GitHub"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you requested is not available.",
+    "cta": "Back to Entrevoix"
+  }
+}
