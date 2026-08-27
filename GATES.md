@@ -17,7 +17,7 @@ Scope: publish localized, searchable pages that explain Entrevoix, substantiate 
 - [x] G2: generated GitHub Pages output exposes indexable localized pages, sitemap, robots policy, and the release destination
   CHECK: npm run generate && npm run verify:static
   EXPECT: static output verified
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/Users/d9beud/Documents/Repositories/entrevoix/entrevoix-vitrine; path=546bd1958897/23 entries; EXPECT=matched; output-sha256=7e1f21f236270c6a24ee195422539741c07e5b715ad0439d1b90400b7bc4274a; output-bytes=4884
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/Users/d9beud/Documents/Repositories/entrevoix/entrevoix-vitrine; path=546bd1958897/23 entries; EXPECT=matched; output-sha256=7b867236809434b401e1273c4a3c73e26d7b7ec367630b8a7b7d79f00daa24d6; output-bytes=4881
 
 - [x] G3: the website passes linting and TypeScript validation
   CHECK: npm run lint && npm run typecheck && node -e "console.log('marketing quality checks passed')"
