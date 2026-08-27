@@ -41,6 +41,8 @@ export default defineNuxtConfig({
   i18n: {
     defaultLocale: 'en',
     strategy: 'prefix_except_default',
+    // Keep both localized routes directly testable while the site is being built.
+    detectBrowserLanguage: false,
     langDir: 'locales',
     locales: [
       { code: 'en', language: 'en-US', file: 'en.json' },

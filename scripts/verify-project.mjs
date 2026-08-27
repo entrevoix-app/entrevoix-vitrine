@@ -12,6 +12,7 @@ const assertions = [
   nuxtConfig.includes('preset: \'github_pages\''),
   nuxtConfig.includes('defaultLocale: \'en\''),
   nuxtConfig.includes('strategy: \'prefix_except_default\''),
+  nuxtConfig.includes('detectBrowserLanguage: false'),
   nuxtConfig.includes('\'/entrevoix-vitrine/\''),
   workflow.includes('workflow_dispatch:'),
   workflow.includes('Create and push the release tag'),
