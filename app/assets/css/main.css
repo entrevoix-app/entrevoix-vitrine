@@ -12,3 +12,39 @@ body {
 .hero-card {
   background-image: radial-gradient(circle at top right, color-mix(in srgb, var(--ui-primary) 30%, transparent), transparent 62%);
 }
+
+.hero-window {
+  background:
+    radial-gradient(circle at 80% 10%, color-mix(in srgb, var(--ui-primary) 24%, transparent), transparent 45%),
+    color-mix(in srgb, var(--ui-primary) 7%, var(--ui-bg));
+}
+
+.section-label {
+  color: var(--ui-primary);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.wave-bar {
+  width: 0.25rem;
+  border-radius: 9999px;
+  background: var(--ui-primary);
+}
+
+.demo-step {
+  display: flex;
+  gap: 0.875rem;
+  align-items: flex-start;
+  border: 1px solid var(--ui-border);
+  border-radius: 1rem;
+  padding: 1rem;
+  line-height: 1.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

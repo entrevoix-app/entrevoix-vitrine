@@ -83,6 +83,103 @@
     "measurementDescription": "Utilisez le nombre public et agrégé de téléchargements de fichier dans GitHub Releases pour évaluer l’acquisition. Le test de connexion et la première dictée donnent à chaque personne un contrôle de réussite visible, tandis que l’application évite délibérément d’envoyer des analyses comportementales.",
     "sourceCta": "Inspecter le code source sur GitHub"
   },
+  "landing": {
+    "hero": {
+      "platform": "macOS 26+",
+      "languages": "Français et anglais",
+      "privacy": "Sans compte Entrevoix",
+      "demoCta": "Voir la démonstration",
+      "note": "Licence MIT · Votre fournisseur peut appliquer ses propres coûts d’usage.",
+      "listening": "Dictée en cours",
+      "inserted": "Texte prêt à être inséré dans Mail"
+    },
+    "rapidProof": {
+      "items": [
+        { "icon": "i-lucide-wifi-off", "title": "Local si vous le choisissez", "description": "Apple Speech peut transcrire sur votre Mac." },
+        { "icon": "i-lucide-app-window", "title": "Là où vous écrivez", "description": "Copiez le texte ou insérez-le dans l’app active." },
+        { "icon": "i-lucide-languages", "title": "Deux langues d’interface", "description": "Le produit est disponible en français et en anglais." },
+        { "icon": "i-lucide-badge-euro", "title": "Pas d’abonnement Entrevoix", "description": "Distribution open source sous licence MIT." }
+      ]
+    },
+    "demo": {
+      "eyebrow": "La démonstration, sans mise en scène",
+      "title": "Une phrase imparfaite devient un message prêt à envoyer.",
+      "intro": "Cette séquence montre ce que la capture produit devra aussi montrer : déclenchement, parole naturelle, texte brut, correction choisie et insertion dans une vraie application.",
+      "stepsLabel": "Étapes de la démonstration",
+      "steps": ["Déclenchez le raccourci global sans quitter votre application.", "Parlez naturellement, même avec une hésitation.", "Recevez la transcription brute de votre fournisseur choisi.", "Nettoyez le texte seulement si vous l’avez choisi.", "Vérifiez la ponctuation et le format final.", "Insérez le résultat dans Mail, Notes, Messages ou votre éditeur."],
+      "caption": "Aperçu textuel de la démonstration Entrevoix", "app": "Mail — nouveau message", "status": "Raccourci relâché · transcription prête", "complete": "Terminé", "rawLabel": "Dictée brute", "resultLabel": "Texte obtenu",
+      "raw": "Bonjour euh Marc je voulais savoir si tu étais disponible demain vers quatorze heures pour faire un point sur le projet",
+      "cleaned": "Bonjour Marc,\n\nJe voulais savoir si tu étais disponible demain vers 14 h pour faire un point sur le projet.",
+      "delivery": "Inséré dans Mail, dans le champ de message actif.",
+      "accessibilityNote": "Cette démonstration reste lisible sans son ni mouvement. Une future vidéo devra proposer une transcription et respecter la préférence de réduction des animations."
+    },
+    "benefits": {
+      "eyebrow": "Ce que vous obtenez", "title": "Moins de friction entre une pensée et un texte utile.",
+      "items": [
+        { "icon": "i-lucide-focus", "title": "Restez dans votre élan", "description": "Dictez sans ouvrir un autre outil ni perdre le contexte de l’application en cours." },
+        { "icon": "i-lucide-file-check-2", "title": "Relisez un texte déjà structuré", "description": "La ponctuation et le nettoyage facultatif vous évitent de repartir d’un bloc de paroles brutes." },
+        { "icon": "i-lucide-sliders-horizontal", "title": "Gardez les bons arbitrages", "description": "Choisissez le fournisseur, l’endpoint et le mode de livraison adaptés à vos contraintes." }
+      ]
+    },
+    "useCases": {
+      "eyebrow": "Pour le travail réel", "title": "Une dictée qui trouve sa place dans vos applications.", "description": "Une phrase courte, une note longue ou un premier jet : la sortie reste à votre disposition.",
+      "items": [
+        { "icon": "i-lucide-mail", "title": "E-mails", "description": "Formulez une réponse sans interrompre votre lecture." },
+        { "icon": "i-lucide-message-square", "title": "Messages", "description": "Répondez avec plus de contexte, sans taper tout le brouillon." },
+        { "icon": "i-lucide-notebook-pen", "title": "Notes", "description": "Capturez une idée avant qu’elle ne disparaisse." },
+        { "icon": "i-lucide-code-2", "title": "Prompts et code", "description": "Dictez une intention, une revue ou un commentaire technique." },
+        { "icon": "i-lucide-file-text", "title": "Documents", "description": "Lancez un premier jet dans votre traitement de texte." },
+        { "icon": "i-lucide-list-checks", "title": "Suivis", "description": "Transformez une pensée en prochaine action concrète." }
+      ]
+    },
+    "workflow": {
+      "eyebrow": "Simple, même entre vos appareils", "title": "Trois étapes, sans mystère sur le trajet de vos données.", "description": "Entrevoix fonctionne aujourd’hui comme application macOS. L’iPhone et l’iPad sont en développement : ils ne sont pas présentés comme un flux de dictée livré.",
+      "steps": [
+        { "title": "Déclenchez sur le Mac", "description": "Utilisez votre raccourci global depuis l’application qui a déjà votre attention." },
+        { "title": "Transcrivez selon votre choix", "description": "Apple Speech reste local quand vous le sélectionnez ; un service distant reçoit uniquement le contenu envoyé à l’endpoint configuré." },
+        { "title": "Livrez le texte", "description": "Copiez-le ou insérez-le dans le champ actif. Les champs sécurisés basculent vers le presse-papiers." }
+      ]
+    },
+    "privacy": {
+      "eyebrow": "Confidentialité explicite", "title": "Sachez ce qui circule, ce qui reste local et ce qui disparaît.", "description": "Pas de compte Entrevoix, pas de serveur Entrevoix qui intercepte vos dictées. Le chemin dépend du fournisseur que vous configurez et reste visible.", "cta": "Lire le détail du flux de données",
+      "items": [
+        { "icon": "i-lucide-key-round", "title": "Clés", "description": "Les clés API sont stockées dans le Trousseau macOS." },
+        { "icon": "i-lucide-audio-lines", "title": "Audio temporaire", "description": "L’enregistrement temporaire est supprimé après succès, échec ou annulation." },
+        { "icon": "i-lucide-server-off", "title": "Chemin distant", "description": "L’audio et le texte sont envoyés seulement à l’endpoint choisi." },
+        { "icon": "i-lucide-house", "title": "Chemin local", "description": "Les options Apple locales ne basculent pas silencieusement à distance." }
+      ]
+    },
+    "comparison": {
+      "eyebrow": "Comparer le modèle", "title": "Choisissez une dictée selon le niveau de contrôle dont vous avez besoin.", "description": "Les produits évoluent : cette comparaison décrit des modèles d’usage, pas une promesse à la place de leurs éditeurs.",
+      "headers": { "criterion": "Critère", "apple": "Dictée Apple", "alternatives": "Services intégrés" },
+      "rows": [
+        { "criterion": "Fournisseur de transcription", "entrevoix": "Vous choisissez Apple Speech ou un endpoint compatible.", "apple": "Le service est intégré à macOS.", "alternatives": "Le fournisseur est généralement imposé par le produit." },
+        { "criterion": "Livraison du texte", "entrevoix": "Presse-papiers ou insertion dans l’app active.", "apple": "Dépend de l’intégration macOS et de l’app active.", "alternatives": "Souvent limitée à leur propre espace de travail." },
+        { "criterion": "Trajet des données", "entrevoix": "Visible : local Apple ou endpoint que vous configurez.", "apple": "À vérifier dans les réglages et la documentation Apple.", "alternatives": "À vérifier dans les réglages et la politique du service." }
+      ],
+      "note": "Pour tout service tiers, vérifiez toujours les réglages, les conditions et les politiques de confidentialité actuels avant de l’utiliser avec des données sensibles."
+    },
+    "trust": {
+      "eyebrow": "Des preuves, pas des citations inventées", "title": "Un produit que vous pouvez examiner avant de lui confier votre voix.", "description": "Aucun avis utilisateur ou chiffre d’usage n’est affiché ici tant qu’il n’est pas publiable et vérifiable. À la place, voici les éléments concrets disponibles aujourd’hui.",
+      "items": [
+        { "icon": "i-simple-icons-github", "title": "Code source", "description": "Inspectez le projet et sa licence sur GitHub." },
+        { "icon": "i-lucide-shield-check", "title": "Modèle de confidentialité", "description": "Lisez le détail des clés, de l’audio temporaire et des endpoints." },
+        { "icon": "i-lucide-package-check", "title": "Versions publiées", "description": "Téléchargez depuis les releases GitHub et validez votre première dictée." }
+      ]
+    },
+    "pricing": { "eyebrow": "Tarification lisible", "title": "Le produit est distribuable sans abonnement Entrevoix.", "description": "Entrevoix est distribué sous licence MIT sur GitHub Releases. Le coût éventuel dépend uniquement du fournisseur de transcription ou de nettoyage que vous choisissez.", "plan": "Entrevoix", "price": "0 €", "detail": "Pas d’essai à décompter, pas de compte à créer. Vérifiez les tarifs de votre fournisseur éventuel.", "cta": "Télécharger pour macOS" },
+    "faq": {
+      "eyebrow": "Questions fréquentes", "title": "Les réponses utiles avant de télécharger.",
+      "items": [
+        { "question": "Avec quels Mac est-elle compatible ?", "answer": "Entrevoix nécessite macOS 26 ou une version ultérieure." },
+        { "question": "Quelles langues sont disponibles ?", "answer": "L’interface est proposée en français et en anglais. Les langues de transcription dépendent du fournisseur sélectionné." },
+        { "question": "Faut-il une connexion Internet ?", "answer": "Pas pour le parcours Apple Speech local. Un fournisseur distant nécessite sa propre connexion." },
+        { "question": "Où vont mes données ?", "answer": "Elles restent locales avec les options Apple locales, ou vont uniquement vers l’endpoint distant que vous configurez." },
+        { "question": "Puis-je choisir le modèle ?", "answer": "Vous choisissez un fournisseur de transcription et, facultativement, un fournisseur de nettoyage compatibles avec votre configuration." },
+        { "question": "Quels raccourcis sont disponibles ?", "answer": "Vous pouvez configurer un raccourci global en mode maintenir-pour-parler ou bascule." }
+      ]
+    }
+  },
   "footer": { "label": "Navigation de pied de page", "github": "GitHub" },
   "notFound": { "title": "Page introuvable", "description": "La page demandée n’est pas disponible.", "cta": "Retour à Entrevoix" }
 }

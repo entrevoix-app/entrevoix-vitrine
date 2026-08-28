@@ -115,6 +115,103 @@
     "measurementDescription": "Use GitHub Releases’ public, aggregated asset-download count to assess acquisition. The connection test and first dictation give each person a visible success check, while the app deliberately avoids transmitting behavioral analytics.",
     "sourceCta": "Inspect the source on GitHub"
   },
+  "landing": {
+    "hero": {
+      "platform": "macOS 26+",
+      "languages": "French and English",
+      "privacy": "No Entrevoix account",
+      "demoCta": "See the demonstration",
+      "note": "MIT License · Your provider may apply its own usage costs.",
+      "listening": "Dictation in progress",
+      "inserted": "Text ready to insert in Mail"
+    },
+    "rapidProof": {
+      "items": [
+        { "icon": "i-lucide-wifi-off", "title": "Local when you choose it", "description": "Apple Speech can transcribe on your Mac." },
+        { "icon": "i-lucide-app-window", "title": "Where you write", "description": "Copy text or insert it into the active app." },
+        { "icon": "i-lucide-languages", "title": "Two interface languages", "description": "The product is available in French and English." },
+        { "icon": "i-lucide-badge-euro", "title": "No Entrevoix subscription", "description": "Open-source distribution under the MIT License." }
+      ]
+    },
+    "demo": {
+      "eyebrow": "The demonstration, without staging",
+      "title": "An imperfect sentence becomes a message ready to send.",
+      "intro": "This sequence shows what the product capture should also show: the trigger, natural speech, raw text, chosen cleanup, and insertion into a real app.",
+      "stepsLabel": "Demonstration steps",
+      "steps": ["Trigger the global shortcut without leaving your app.", "Speak naturally, including a hesitation.", "Receive the raw transcript from your chosen provider.", "Clean up text only when you choose it.", "Review the punctuation and final format.", "Insert the result into Mail, Notes, Messages, or your editor."],
+      "caption": "Textual preview of the Entrevoix demonstration", "app": "Mail — new message", "status": "Shortcut released · transcript ready", "complete": "Complete", "rawLabel": "Raw dictation", "resultLabel": "Resulting text",
+      "raw": "Hi, um, Marc, I wanted to know whether you were available tomorrow around two o’clock to review the project",
+      "cleaned": "Hi Marc,\n\nI wanted to know whether you were available tomorrow around 2 pm to review the project.",
+      "delivery": "Inserted into Mail, in the active message field.",
+      "accessibilityNote": "This demonstration remains legible without sound or motion. A future video should provide a transcript and respect the reduced-motion preference."
+    },
+    "benefits": {
+      "eyebrow": "What you get", "title": "Less friction between a thought and useful text.",
+      "items": [
+        { "icon": "i-lucide-focus", "title": "Stay in your flow", "description": "Dictate without opening another tool or losing the context of the app already in front of you." },
+        { "icon": "i-lucide-file-check-2", "title": "Review structured text", "description": "Punctuation and optional cleanup mean you do not have to start from a block of raw speech." },
+        { "icon": "i-lucide-sliders-horizontal", "title": "Keep the important choices", "description": "Choose the provider, endpoint, and delivery mode that meet your constraints." }
+      ]
+    },
+    "useCases": {
+      "eyebrow": "For actual work", "title": "Dictation that belongs in the apps you use.", "description": "A short sentence, a long note, or a first draft: the output remains at your disposal.",
+      "items": [
+        { "icon": "i-lucide-mail", "title": "Email", "description": "Draft a reply without interrupting your reading." },
+        { "icon": "i-lucide-message-square", "title": "Messages", "description": "Reply with more context without typing every word." },
+        { "icon": "i-lucide-notebook-pen", "title": "Notes", "description": "Catch an idea before it disappears." },
+        { "icon": "i-lucide-code-2", "title": "Prompts and code", "description": "Dictate an intention, review, or technical comment." },
+        { "icon": "i-lucide-file-text", "title": "Documents", "description": "Start a first draft in your writing app." },
+        { "icon": "i-lucide-list-checks", "title": "Follow-ups", "description": "Turn a thought into a concrete next action." }
+      ]
+    },
+    "workflow": {
+      "eyebrow": "Simple, including between your devices", "title": "Three steps, with no mystery about your data’s path.", "description": "Entrevoix currently works as a macOS app. iPhone and iPad are in development and are not presented as a shipping dictation workflow.",
+      "steps": [
+        { "title": "Trigger on your Mac", "description": "Use a global shortcut from the app that already has your attention." },
+        { "title": "Transcribe your way", "description": "Apple Speech stays local when you select it; a remote service receives only content sent to its configured endpoint." },
+        { "title": "Deliver the text", "description": "Copy it or insert it into the active field. Secure fields fall back to the clipboard." }
+      ]
+    },
+    "privacy": {
+      "eyebrow": "Explicit privacy", "title": "Know what travels, what stays local, and what disappears.", "description": "No Entrevoix account and no Entrevoix server intercepting your dictations. The path depends on the provider you configure and remains visible.", "cta": "Read the data-flow details",
+      "items": [
+        { "icon": "i-lucide-key-round", "title": "Keys", "description": "API keys are stored in macOS Keychain." },
+        { "icon": "i-lucide-audio-lines", "title": "Temporary audio", "description": "The temporary recording is deleted after success, failure, or cancellation." },
+        { "icon": "i-lucide-server-off", "title": "Remote path", "description": "Audio and text go only to the endpoint you choose." },
+        { "icon": "i-lucide-house", "title": "Local path", "description": "Local Apple options do not silently fall back to remote processing." }
+      ]
+    },
+    "comparison": {
+      "eyebrow": "Compare the model", "title": "Choose dictation by the degree of control you need.", "description": "Products change: this comparison describes usage models, not a promise on another vendor’s behalf.",
+      "headers": { "criterion": "Criterion", "apple": "Apple Dictation", "alternatives": "Integrated services" },
+      "rows": [
+        { "criterion": "Transcription provider", "entrevoix": "You select Apple Speech or a compatible endpoint.", "apple": "The service is built into macOS.", "alternatives": "The provider is generally imposed by the product." },
+        { "criterion": "Text delivery", "entrevoix": "Clipboard or insertion into the active app.", "apple": "Depends on macOS and the active-app integration.", "alternatives": "Often limited to their own workspace." },
+        { "criterion": "Data path", "entrevoix": "Visible: local Apple or the endpoint you configure.", "apple": "Check current Apple settings and documentation.", "alternatives": "Check current service settings and privacy policy." }
+      ],
+      "note": "For every third-party service, check its current settings, terms, and privacy policy before using it with sensitive data."
+    },
+    "trust": {
+      "eyebrow": "Evidence, not invented quotes", "title": "A product you can inspect before trusting it with your voice.", "description": "No user review or usage figure is presented here until it is publishable and verifiable. These are the concrete items available today instead.",
+      "items": [
+        { "icon": "i-simple-icons-github", "title": "Source code", "description": "Inspect the project and its license on GitHub." },
+        { "icon": "i-lucide-shield-check", "title": "Privacy model", "description": "Read the details on keys, temporary audio, and endpoints." },
+        { "icon": "i-lucide-package-check", "title": "Published releases", "description": "Download from GitHub Releases and validate your first dictation." }
+      ]
+    },
+    "pricing": { "eyebrow": "Straightforward pricing", "title": "The product is distributed without an Entrevoix subscription.", "description": "Entrevoix is distributed under the MIT License through GitHub Releases. Any cost depends only on the transcription or cleanup provider you choose.", "plan": "Entrevoix", "price": "€0", "detail": "No trial to track and no account to create. Check the pricing of any provider you use.", "cta": "Download for macOS" },
+    "faq": {
+      "eyebrow": "Frequently asked questions", "title": "Useful answers before you download.",
+      "items": [
+        { "question": "Which Macs are compatible?", "answer": "Entrevoix requires macOS 26 or later." },
+        { "question": "Which languages are available?", "answer": "The interface is offered in French and English. Transcription languages depend on the selected provider." },
+        { "question": "Do I need an internet connection?", "answer": "Not for the local Apple Speech path. A remote provider needs its own connection." },
+        { "question": "Where does my data go?", "answer": "It stays local with local Apple options, or goes only to the remote endpoint that you configure." },
+        { "question": "Can I choose the model?", "answer": "You choose a transcription provider and, optionally, a cleanup provider compatible with your setup." },
+        { "question": "Which shortcuts are available?", "answer": "You can configure a global push-to-talk or toggle shortcut." }
+      ]
+    }
+  },
   "footer": { "label": "Footer navigation", "github": "GitHub" },
   "notFound": { "title": "Page not found", "description": "The page you requested is not available.", "cta": "Back to Entrevoix" }
 }
