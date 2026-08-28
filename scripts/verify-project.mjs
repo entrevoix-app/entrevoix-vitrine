@@ -3,7 +3,13 @@ import { readFile } from 'node:fs/promises'
 const packageJson = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'))
 const nuxtConfig = await readFile(new URL('../nuxt.config.ts', import.meta.url), 'utf8')
 const appConfig = await readFile(new URL('../app/app.config.ts', import.meta.url), 'utf8')
-const workflow = await readFile(new URL('../.github/workflows/release.yml', import.meta.url), 'utf8')
+const [workflow, robots, sitemap, seo, intentComponent] = await Promise.all([
+  readFile(new URL('../.github/workflows/release.yml', import.meta.url), 'utf8'),
+  readFile(new URL('../public/robots.txt', import.meta.url), 'utf8'),
+  readFile(new URL('../public/sitemap.xml', import.meta.url), 'utf8'),
+  readFile(new URL('../app/composables/useLocalizedPageSeo.ts', import.meta.url), 'utf8'),
+  readFile(new URL('../app/components/IntentLandingPage.vue', import.meta.url), 'utf8')
+])
 
 const assertions = [
   packageJson.dependencies.nuxt === '4.5.2',
@@ -16,6 +22,11 @@ const assertions = [
   nuxtConfig.includes('strategy: \'prefix_except_default\''),
   nuxtConfig.includes('detectBrowserLanguage: false'),
   nuxtConfig.includes('\'/entrevoix-vitrine/\''),
+  robots.includes('User-agent: OAI-SearchBot\nAllow: /'),
+  robots.includes('User-agent: GPTBot\nDisallow: /'),
+  sitemap.includes('https://entrevoix-app.github.io/entrevoix-vitrine/fr/'),
+  seo.includes('\'SoftwareApplication\''),
+  intentComponent.includes('\'BreadcrumbList\''),
   workflow.includes('workflow_dispatch:'),
   workflow.includes('Create and push the release tag'),
   workflow.includes('Create the GitHub Release'),

@@ -5,6 +5,7 @@ const { t, locale } = useI18n()
 const appBaseURL = useRuntimeConfig().app.baseURL
 const isFrench = computed(() => locale.value === 'fr')
 const currentLocale = computed<LocaleCode>(() => isFrench.value ? 'fr' : 'en')
+const logoPath = `${appBaseURL}entrevoix-waveform.png`
 const englishPath = getLocalizedAppPath('home', 'en', appBaseURL)
 const frenchPath = getLocalizedAppPath('home', 'fr', appBaseURL)
 const normalizedBaseURL = appBaseURL.endsWith('/') ? appBaseURL.slice(0, -1) : appBaseURL
@@ -33,7 +34,7 @@ function navigationPath(item: NavigationItem) {
         class="flex shrink-0 items-center gap-3 font-semibold tracking-tight"
       >
         <img
-          src="/entrevoix-waveform.png"
+          :src="logoPath"
           alt=""
           class="size-8"
           aria-hidden="true"

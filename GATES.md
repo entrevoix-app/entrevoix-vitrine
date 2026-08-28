@@ -1,30 +1,30 @@
-# Gates: architecture de contenu par intention
+# Gates: socle SEO on-page, technique et GEO
 
-OWNS: GATES.md, nuxt.config.ts, app/components/**, app/data/**, app/pages/**, app/utils/localized-routes.ts, i18n/locales/**, public/sitemap.xml, scripts/verify-intent-architecture.mjs, scripts/verify-project.mjs, scripts/verify-marketing-site.mjs, scripts/verify-static.mjs
+OWNS: GATES.md, nuxt.config.ts, app/components/**, app/composables/**, app/data/**, app/pages/**, app/utils/**, public/robots.txt, public/sitemap.xml, scripts/verify-marketing-site.mjs, scripts/verify-static.mjs, scripts/verify-project.mjs
 
-Scope: publier les pages françaises distinctes demandées, avec des contenus, CTA, FAQ et espaces de démonstration adaptés à chaque intention.
+Scope: rendre le site statique localisé techniquement indexable, sémantiquement complet et honnête pour les moteurs de recherche classiques et génératifs.
 
 - [x] G0: le registre définit des contrôles d’aboutissement exécutables
   CHECK: node /Users/d9beud/.agents/skills/unlazy/scripts/gate-lint.mjs GATES.md
   EXPECT: LINT OK
-  EVIDENCE: 2026-08-28; gate-lint exited 0 with “LINT OK”.
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/Users/d9beud/Documents/Repositories/entrevoix/entrevoix-vitrine; path=67c59ddb66ed/23 entries; EXPECT=matched; output-sha256=48630b7361dd44ee870917b12c3d19b9d7bdea738aaca16bb04d4cab83b772d2; output-bytes=8
 
-- [x] G1: les dix-huit URL françaises demandées sont déclarées, prérendues et présentes dans le sitemap
-  CHECK: node scripts/verify-intent-architecture.mjs --source
-  EXPECT: intent source verification passed
-  EVIDENCE: 2026-08-28; verify-intent-architecture --source exited 0 with the expected success marker.
+- [x] G1: les pages principales portent des métadonnées localisées cohérentes, une canonique et des alternates hreflang réciproques
+  CHECK: node scripts/verify-marketing-site.mjs --source
+  EXPECT: marketing source verification passed
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/Users/d9beud/Documents/Repositories/entrevoix/entrevoix-vitrine; path=67c59ddb66ed/23 entries; EXPECT=matched; output-sha256=f75c61c86c1ba172e9ca745a9ffb463fd8060fcd72992631dbf7438f8dfb880c; output-bytes=37
 
-- [x] G2: chaque page d’intention porte un CTA, une FAQ et un emplacement de démonstration propre; les comparatifs portent leur date et leurs sources
-  CHECK: node scripts/verify-intent-architecture.mjs --content
-  EXPECT: intent content verification passed
-  EVIDENCE: 2026-08-28; verify-intent-architecture --content exited 0 with the expected success marker.
+- [x] G2: le robots.txt autorise l’indexation recherchée tout en séparant OAI-SearchBot et GPTBot, et le sitemap énumère les URL canoniques localisées
+  CHECK: node scripts/verify-project.mjs
+  EXPECT: project configuration verified
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/Users/d9beud/Documents/Repositories/entrevoix/entrevoix-vitrine; path=67c59ddb66ed/23 entries; EXPECT=matched; output-sha256=2afa9d40c6a33080f7a84558066058c5c36d5286cb35db17f0096b636885dae8; output-bytes=31
 
-- [x] G3: le site généré expose toutes les URL françaises ciblées
-  CHECK: npm run generate && node scripts/verify-intent-architecture.mjs --generated
-  EXPECT: intent generated verification passed
-  EVIDENCE: 2026-08-28; generate and verify-intent-architecture --generated exited 0 with the expected success marker.
+- [x] G3: le site pré-rendu contient le contenu et les données structurées essentiels sans nécessiter une interaction JavaScript
+  CHECK: npm run generate && npm run verify:static
+  EXPECT: static site verification passed
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/Users/d9beud/Documents/Repositories/entrevoix/entrevoix-vitrine; path=67c59ddb66ed/23 entries; EXPECT=matched; output-sha256=49a2fac67b9993fd9003da9bc3a7acaec51328f505d7fa424ddf82ddab505e3d; output-bytes=11664
 
-- [x] G4: le code, les types et les contrôles de projet passent
+- [x] G4: les vérifications de style, de types et de configuration restent vertes
   CHECK: npm run lint && npm run typecheck && npm run verify:project
   EXPECT: project configuration verified
-  EVIDENCE: 2026-08-28; lint, typecheck and verify:project all exited 0; project marker matched.
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/Users/d9beud/Documents/Repositories/entrevoix/entrevoix-vitrine; path=67c59ddb66ed/23 entries; EXPECT=matched; output-sha256=df5810e1e1a55ea1168170880da256869ec46c6f3bb37eaabe2f39ea7d6f37fd; output-bytes=356

@@ -10,6 +10,7 @@ const normalizedBaseURL = config.app.baseURL.endsWith('/') ? config.app.baseURL.
 const canonicalPath = computed(() => route.path.endsWith('/') ? route.path : `${route.path}/`)
 const englishPath = computed(() => canonicalPath.value.startsWith('/fr/') ? canonicalPath.value.slice(3) : canonicalPath.value)
 const frenchPath = computed(() => canonicalPath.value.startsWith('/fr/') ? canonicalPath.value : `/fr${canonicalPath.value}`)
+const canonicalUrl = computed(() => `${config.public.siteUrl}${canonicalPath.value}`)
 const ctaHref = computed(() => {
   if (content.value.cta.href.startsWith('http')) return content.value.cta.href
   const localizedPath = locale.value === 'fr'
@@ -22,10 +23,34 @@ const labels = computed(() => locale.value === 'fr' ? { demo: 'Démonstration', 
 useHead(() => ({
   htmlAttrs: { lang: locale.value },
   link: [
-    { rel: 'canonical', href: `${config.public.siteUrl}${canonicalPath.value}` },
+    { rel: 'canonical', href: canonicalUrl.value },
     { rel: 'alternate', hreflang: 'en', href: `${config.public.siteUrl}${englishPath.value}` },
     { rel: 'alternate', hreflang: 'fr', href: `${config.public.siteUrl}${frenchPath.value}` },
     { rel: 'alternate', hreflang: 'x-default', href: `${config.public.siteUrl}${englishPath.value}` }
+  ],
+  script: [
+    {
+      key: 'breadcrumb-list',
+      type: 'application/ld+json',
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        'itemListElement': [
+          {
+            '@type': 'ListItem',
+            'position': 1,
+            'name': 'Entrevoix',
+            'item': locale.value === 'fr' ? `${config.public.siteUrl}/fr/` : `${config.public.siteUrl}/`
+          },
+          {
+            '@type': 'ListItem',
+            'position': 2,
+            'name': content.value.title,
+            'item': canonicalUrl.value
+          }
+        ]
+      })
+    }
   ]
 }))
 useSeoMeta({ title: () => `${content.value.title} — Entrevoix`, description: () => content.value.description, ogTitle: () => content.value.title, ogDescription: () => content.value.description, twitterCard: 'summary' })
