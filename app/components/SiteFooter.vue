@@ -6,6 +6,7 @@ const appBaseURL = useRuntimeConfig().app.baseURL
 const currentLocale = computed<LocaleCode>(() => locale.value === 'fr' ? 'fr' : 'en')
 const normalizedBaseURL = appBaseURL.endsWith('/') ? appBaseURL.slice(0, -1) : appBaseURL
 const sitePath = (path: string) => `${normalizedBaseURL}${path}`
+const localizedSitePath = (path: string) => sitePath(currentLocale.value === 'fr' ? `/fr${path}` : path)
 </script>
 
 <template>
@@ -29,11 +30,11 @@ const sitePath = (path: string) => `${normalizedBaseURL}${path}`
           class="hover:text-highlighted"
         >{{ t('nav.download') }}</a>
         <a
-          :href="sitePath('/aide/')"
+          :href="localizedSitePath('/aide/')"
           class="hover:text-highlighted"
         >{{ t('nav.help') }}</a>
         <a
-          :href="sitePath('/changelog/')"
+          :href="localizedSitePath('/changelog/')"
           class="hover:text-highlighted"
         >{{ t('nav.changelog') }}</a>
         <NuxtLink

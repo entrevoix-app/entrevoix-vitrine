@@ -9,6 +9,7 @@ const englishPath = getLocalizedAppPath('home', 'en', appBaseURL)
 const frenchPath = getLocalizedAppPath('home', 'fr', appBaseURL)
 const normalizedBaseURL = appBaseURL.endsWith('/') ? appBaseURL.slice(0, -1) : appBaseURL
 const sitePath = (path: string) => `${normalizedBaseURL}${path}`
+const localizedSitePath = (path: string) => sitePath(isFrench.value ? `/fr${path}` : path)
 type NavigationItem = { label: string, route: LocalizedRoute } | { label: string, href: string }
 
 const navigation = computed<NavigationItem[]>(() => [
@@ -20,7 +21,7 @@ const navigation = computed<NavigationItem[]>(() => [
 ])
 
 function navigationPath(item: NavigationItem) {
-  return 'route' in item ? getLocalizedAppPath(item.route, currentLocale.value, appBaseURL) : sitePath(item.href)
+  return 'route' in item ? getLocalizedAppPath(item.route, currentLocale.value, appBaseURL) : localizedSitePath(item.href)
 }
 </script>
 

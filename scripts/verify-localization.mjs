@@ -6,10 +6,11 @@ if (!sourceOnly) {
   throw new Error('Pass --source to verify the localization source configuration.')
 }
 
-const [nuxtConfig, routes, home] = await Promise.all([
+const [nuxtConfig, routes, seo, header] = await Promise.all([
   readFile(new URL('../nuxt.config.ts', import.meta.url), 'utf8'),
   readFile(new URL('../app/utils/localized-routes.ts', import.meta.url), 'utf8'),
-  readFile(new URL('../app/pages/index.vue', import.meta.url), 'utf8')
+  readFile(new URL('../app/composables/useLocalizedPageSeo.ts', import.meta.url), 'utf8'),
+  readFile(new URL('../app/components/SiteHeader.vue', import.meta.url), 'utf8')
 ])
 
 const assertions = [
@@ -23,11 +24,11 @@ const assertions = [
   routes.includes('fr: \'/fr/\''),
   routes.includes('getLocalizedAppPath'),
   routes.includes('getLocalizedCanonicalUrl'),
-  home.includes('getLocalizedAppPath(\'home\', \'en\', appBaseURL)'),
-  home.includes('getLocalizedAppPath(\'home\', \'fr\', appBaseURL)'),
-  home.includes('hreflang: \'en\''),
-  home.includes('hreflang: \'fr\''),
-  home.includes('hreflang: \'x-default\'')
+  header.includes('getLocalizedAppPath(\'home\', \'en\', appBaseURL)'),
+  header.includes('getLocalizedAppPath(\'home\', \'fr\', appBaseURL)'),
+  seo.includes('hreflang: \'en\''),
+  seo.includes('hreflang: \'fr\''),
+  seo.includes('hreflang: \'x-default\'')
 ]
 
 if (assertions.some(assertion => !assertion)) {

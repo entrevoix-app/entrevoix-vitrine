@@ -13,6 +13,7 @@ definePageMeta({
 const { t, locale } = useI18n()
 const appBaseURL = useRuntimeConfig().app.baseURL
 const currentLocale = computed<LocaleCode>(() => locale.value === 'fr' ? 'fr' : 'en')
+const iphonePath = computed(() => `${appBaseURL}${currentLocale.value === 'fr' ? 'fr/' : ''}iphone/`)
 const requirements = computed(() => [
   t('downloadPage.requirements.0'),
   t('downloadPage.requirements.1'),
@@ -79,7 +80,7 @@ useLocalizedPageSeo({
               </p>
             </div>
             <UButton
-              :href="`${appBaseURL}iphone/`"
+              :href="iphonePath"
               external
               color="neutral"
               variant="outline"

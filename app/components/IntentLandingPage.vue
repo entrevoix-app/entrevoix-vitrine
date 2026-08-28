@@ -1,15 +1,33 @@
 <script setup lang="ts">
-import { intentPages, type IntentPageKey } from '~/data/intent-pages'
+import { getIntentPage, type IntentPageKey } from '~/data/intent-pages'
 
 const props = defineProps<{ page: IntentPageKey }>()
-const content = computed(() => intentPages[props.page])
+const { locale } = useI18n()
+const content = computed(() => getIntentPage(locale.value, props.page))
 const config = useRuntimeConfig()
 const route = useRoute()
 const normalizedBaseURL = config.app.baseURL.endsWith('/') ? config.app.baseURL.slice(0, -1) : config.app.baseURL
-const ctaHref = computed(() => content.value.cta.href.startsWith('http') ? content.value.cta.href : `${normalizedBaseURL}${content.value.cta.href}`)
 const canonicalPath = computed(() => route.path.endsWith('/') ? route.path : `${route.path}/`)
+const englishPath = computed(() => canonicalPath.value.startsWith('/fr/') ? canonicalPath.value.slice(3) : canonicalPath.value)
+const frenchPath = computed(() => canonicalPath.value.startsWith('/fr/') ? canonicalPath.value : `/fr${canonicalPath.value}`)
+const ctaHref = computed(() => {
+  if (content.value.cta.href.startsWith('http')) return content.value.cta.href
+  const localizedPath = locale.value === 'fr'
+    ? ({ '/macos/': '/fr/dictee-vocale-mac/', '/telecharger/': '/fr/telecharger/', '/confidentialite/': '/fr/confidentialite/', '/fonctionnalites/confidentialite/': '/fr/fonctionnalites/confidentialite/' }[content.value.cta.href] ?? `/fr${content.value.cta.href}`)
+    : content.value.cta.href
+  return `${normalizedBaseURL}${localizedPath}`
+})
+const labels = computed(() => locale.value === 'fr' ? { demo: 'Démonstration', placeholder: 'Emplacement réservé à une démonstration réellement produite et vérifiée — aucune capture produit n’est simulée ici.', faq: 'Questions fréquentes', sources: 'Sources officielles' } : { demo: 'Demonstration', placeholder: 'Reserved for a real, verified demonstration — no product screenshot is simulated here.', faq: 'Frequently asked questions', sources: 'Official sources' })
 
-useHead(() => ({ htmlAttrs: { lang: 'fr' }, link: [{ rel: 'canonical', href: `${config.public.siteUrl}${canonicalPath.value}` }] }))
+useHead(() => ({
+  htmlAttrs: { lang: locale.value },
+  link: [
+    { rel: 'canonical', href: `${config.public.siteUrl}${canonicalPath.value}` },
+    { rel: 'alternate', hreflang: 'en', href: `${config.public.siteUrl}${englishPath.value}` },
+    { rel: 'alternate', hreflang: 'fr', href: `${config.public.siteUrl}${frenchPath.value}` },
+    { rel: 'alternate', hreflang: 'x-default', href: `${config.public.siteUrl}${englishPath.value}` }
+  ]
+}))
 useSeoMeta({ title: () => `${content.value.title} — Entrevoix`, description: () => content.value.description, ogTitle: () => content.value.title, ogDescription: () => content.value.description, twitterCard: 'summary' })
 </script>
 
@@ -60,7 +78,7 @@ useSeoMeta({ title: () => `${content.value.title} — Entrevoix`, description: (
           <div class="grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:items-start">
             <div>
               <p class="section-label">
-                Démonstration
+                {{ labels.demo }}
               </p><h2 class="mt-3 text-3xl font-semibold tracking-tight">
                 {{ content.demoTitle }}
               </h2><p class="mt-5 leading-7 text-muted">
@@ -73,7 +91,7 @@ useSeoMeta({ title: () => `${content.value.title} — Entrevoix`, description: (
               /><figcaption class="mt-5 text-lg font-semibold">
                 {{ content.demoPlaceholder }}
               </figcaption><p class="mt-3 text-sm leading-6 text-muted">
-                Emplacement réservé à une démonstration réellement produite et vérifiée — aucune capture produit n’est simulée ici.
+                {{ labels.placeholder }}
               </p>
             </figure>
           </div>
@@ -116,7 +134,7 @@ useSeoMeta({ title: () => `${content.value.title} — Entrevoix`, description: (
         </section>
         <section class="border-t border-default py-16 sm:py-20">
           <p class="section-label">
-            Questions fréquentes
+            {{ labels.faq }}
           </p><div class="mt-6 grid gap-4 lg:grid-cols-2">
             <UCard
               v-for="item in content.faq"
@@ -136,7 +154,7 @@ useSeoMeta({ title: () => `${content.value.title} — Entrevoix`, description: (
           class="border-t border-default pb-16 pt-10 sm:pb-20"
         >
           <h2 class="text-xl font-semibold">
-            Sources officielles
+            {{ labels.sources }}
           </h2><ul class="mt-4 space-y-2 text-sm">
             <li
               v-for="source in content.sources"

@@ -12,7 +12,7 @@ const assertions = [
   packageJson.scripts.generate.includes('nuxt generate'),
   appConfig.includes('primary: \'blue\''),
   nuxtConfig.includes('preset: \'github_pages\''),
-  nuxtConfig.includes('defaultLocale: \'fr\''),
+  nuxtConfig.includes('defaultLocale: \'en\''),
   nuxtConfig.includes('strategy: \'prefix_except_default\''),
   nuxtConfig.includes('detectBrowserLanguage: false'),
   nuxtConfig.includes('\'/entrevoix-vitrine/\''),

@@ -22,14 +22,13 @@ npm run verify:static
 npm run preview
 ```
 
-Le site français est servi à la racine (`/`) et la version anglaise est
-préfixée par `/en/`. Il n’y a pas de redirection selon la langue du navigateur.
+The English site is served at `/`; its French equivalent is at `/fr/`. Both
+URLs always return a stable language: there is no browser-language redirect.
 
 ## Localized routes and SEO
 
-French is the default public version and uses the requested unprefixed route
-tree (`/macos/`, `/fonctionnalites/.../`, `/comparatifs/.../`). The core English
-pages are available under `/en/`. The stable route mapping lives in
+English is the default public version. French variants use the `/fr/` prefix,
+including the intent-page route tree. The stable route mapping lives in
 `app/utils/localized-routes.ts`; use it for language selectors rather than
 deriving a URL by string replacement. This prevents translated slugs from
 breaking page-to-page language switching as the site gains new pages.

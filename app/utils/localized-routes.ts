@@ -1,19 +1,19 @@
 export const localizedRoutes = {
   home: {
-    en: '/en/',
-    fr: '/'
+    en: '/',
+    fr: '/fr/'
   },
   macDictation: {
-    en: '/en/voice-dictation-mac/',
-    fr: '/macos/'
+    en: '/voice-dictation-mac/',
+    fr: '/fr/dictee-vocale-mac/'
   },
   privacy: {
-    en: '/en/privacy/',
-    fr: '/confidentialite/'
+    en: '/privacy/',
+    fr: '/fr/confidentialite/'
   },
   download: {
-    en: '/en/download/',
-    fr: '/telecharger/'
+    en: '/download/',
+    fr: '/fr/telecharger/'
   }
 } as const
 
