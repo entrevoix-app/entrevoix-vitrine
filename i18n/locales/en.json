@@ -18,8 +18,12 @@
   "nav": {
     "label": "Main navigation",
     "macDictation": "For Mac",
+    "features": "Features",
+    "pricing": "Pricing",
     "privacy": "Privacy",
     "download": "Download",
+    "help": "Help",
+    "changelog": "Changelog",
     "github": "Visit Entrevoix on GitHub",
     "switchToEnglish": "Switch to English",
     "switchToFrench": "Switch to French"
@@ -107,6 +111,9 @@
     "title": "Get Entrevoix for macOS, then prove it works for your setup.",
     "intro": "Releases are published on GitHub. GitHub provides an aggregated download count for a release asset; Entrevoix does not add personal usage telemetry to follow you after installation.",
     "downloadCta": "Open the latest GitHub release",
+    "iphoneTitle": "Entrevoix for iPhone is not available yet",
+    "iphoneDescription": "Mobile dictation is in development. We do not offer a download link until a testable version is published.",
+    "iphoneCta": "Check iPhone availability",
     "requirementsTitle": "Before you download",
     "requirements": ["macOS 26 or later", "Microphone permission for recording", "Accessibility permission only if you want automatic insertion", "An API key only when your selected provider requires one"],
     "firstTitle": "Your first successful dictation",

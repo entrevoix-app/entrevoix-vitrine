@@ -6,7 +6,7 @@
     "privacy": { "title": "Confidentialité de la dictée vocale — Entrevoix", "description": "Découvrez précisément comment Entrevoix traite les clés API, l’audio temporaire, le traitement local et les fournisseurs distants facultatifs." },
     "download": { "title": "Télécharger Entrevoix pour macOS", "description": "Téléchargez Entrevoix depuis GitHub Releases, configurez votre fournisseur de dictée et validez votre première transcription." }
   },
-  "nav": { "label": "Navigation principale", "macDictation": "Pour Mac", "privacy": "Confidentialité", "download": "Télécharger", "github": "Voir Entrevoix sur GitHub", "switchToEnglish": "Passer en anglais", "switchToFrench": "Passer en français" },
+  "nav": { "label": "Navigation principale", "macDictation": "Pour Mac", "features": "Fonctionnalités", "pricing": "Tarifs", "privacy": "Confidentialité", "download": "Télécharger", "help": "Aide", "changelog": "Changelog", "github": "Voir Entrevoix sur GitHub", "switchToEnglish": "Passer en anglais", "switchToFrench": "Passer en français" },
   "hero": {
     "eyebrow": "Dictée vocale pour macOS",
     "title": "Parlez naturellement. Gardez la main sur la destination de vos mots.",
@@ -75,6 +75,9 @@
     "title": "Obtenez Entrevoix pour macOS, puis vérifiez qu’elle fonctionne dans votre configuration.",
     "intro": "Les versions sont publiées sur GitHub. GitHub fournit un nombre agrégé de téléchargements par fichier de version ; Entrevoix n’ajoute pas de télémétrie d’usage personnelle après l’installation.",
     "downloadCta": "Ouvrir la dernière version GitHub",
+    "iphoneTitle": "Entrevoix pour iPhone n’est pas encore disponible",
+    "iphoneDescription": "La dictée mobile est en préparation. Nous ne proposons pas de lien de téléchargement tant qu’une version testable n’est pas publiée.",
+    "iphoneCta": "Voir l’état de la version iPhone",
     "requirementsTitle": "Avant de télécharger",
     "requirements": ["macOS 26 ou version ultérieure", "Autorisation du microphone pour enregistrer", "Autorisation Accessibilité seulement si vous voulez l’insertion automatique", "Une clé API seulement si votre fournisseur choisi l’exige"],
     "firstTitle": "Votre première dictée réussie",
