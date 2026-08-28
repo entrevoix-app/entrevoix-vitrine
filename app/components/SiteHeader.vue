@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { getLocalizedAppPath, type LocaleCode } from '~/utils/localized-routes'
+import { getLocalizedAppPath, type LocaleCode, type LocalizedRoute } from '~/utils/localized-routes'
 
 const { t, locale } = useI18n()
 const appBaseURL = useRuntimeConfig().app.baseURL
@@ -7,11 +7,21 @@ const isFrench = computed(() => locale.value === 'fr')
 const currentLocale = computed<LocaleCode>(() => isFrench.value ? 'fr' : 'en')
 const englishPath = getLocalizedAppPath('home', 'en', appBaseURL)
 const frenchPath = getLocalizedAppPath('home', 'fr', appBaseURL)
-const navigation = computed(() => [
+const normalizedBaseURL = appBaseURL.endsWith('/') ? appBaseURL.slice(0, -1) : appBaseURL
+const sitePath = (path: string) => `${normalizedBaseURL}${path}`
+type NavigationItem = { label: string, route: LocalizedRoute } | { label: string, href: string }
+
+const navigation = computed<NavigationItem[]>(() => [
   { route: 'macDictation' as const, label: t('nav.macDictation') },
+  { href: '/fonctionnalites/nettoyage-du-texte/', label: t('nav.features') },
+  { href: '/tarifs/', label: t('nav.pricing') },
   { route: 'privacy' as const, label: t('nav.privacy') },
   { route: 'download' as const, label: t('nav.download') }
 ])
+
+function navigationPath(item: NavigationItem) {
+  return 'route' in item ? getLocalizedAppPath(item.route, currentLocale.value, appBaseURL) : sitePath(item.href)
+}
 </script>
 
 <template>
@@ -36,8 +46,8 @@ const navigation = computed(() => [
       >
         <UButton
           v-for="item in navigation"
-          :key="item.route"
-          :href="getLocalizedAppPath(item.route, currentLocale, appBaseURL)"
+          :key="item.label"
+          :href="navigationPath(item)"
           external
           color="neutral"
           variant="ghost"

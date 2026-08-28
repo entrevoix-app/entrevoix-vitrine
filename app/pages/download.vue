@@ -65,6 +65,30 @@ useLocalizedPageSeo({
           </UButton>
         </section>
 
+        <section class="border-t border-default py-12 sm:py-16">
+          <div class="grid gap-6 rounded-3xl border border-default bg-elevated/40 p-6 sm:grid-cols-[1fr_auto] sm:items-center sm:p-8">
+            <div>
+              <p class="text-sm font-semibold tracking-wide text-primary uppercase">
+                iPhone
+              </p>
+              <h2 class="mt-2 text-2xl font-semibold tracking-tight">
+                {{ t('downloadPage.iphoneTitle') }}
+              </h2>
+              <p class="mt-3 max-w-2xl leading-7 text-muted">
+                {{ t('downloadPage.iphoneDescription') }}
+              </p>
+            </div>
+            <UButton
+              :href="`${appBaseURL}iphone/`"
+              external
+              color="neutral"
+              variant="outline"
+            >
+              {{ t('downloadPage.iphoneCta') }}
+            </UButton>
+          </div>
+        </section>
+
         <section class="grid gap-8 border-y border-default py-16 sm:py-24 lg:grid-cols-2">
           <div>
             <p class="text-sm font-semibold tracking-wide text-primary uppercase">

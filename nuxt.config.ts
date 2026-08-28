@@ -21,13 +21,18 @@ export default defineNuxtConfig({
 
   routeRules: {
     '/': { prerender: true },
-    '/fr/': { prerender: true },
-    '/voice-dictation-mac/': { prerender: true },
-    '/fr/dictee-vocale-mac/': { prerender: true },
-    '/privacy/': { prerender: true },
-    '/fr/confidentialite/': { prerender: true },
-    '/download/': { prerender: true },
-    '/fr/telecharger/': { prerender: true },
+    '/macos/': { prerender: true },
+    '/iphone/': { prerender: true },
+    '/fonctionnalites/**': { prerender: true },
+    '/cas-usage/**': { prerender: true },
+    '/comparatifs/**': { prerender: true },
+    '/guides/**': { prerender: true },
+    '/tarifs/': { prerender: true },
+    '/confidentialite/': { prerender: true },
+    '/securite/': { prerender: true },
+    '/telecharger/': { prerender: true },
+    '/aide/': { prerender: true },
+    '/changelog/': { prerender: true },
     '/404': { prerender: true }
   },
 
@@ -39,13 +44,27 @@ export default defineNuxtConfig({
       crawlLinks: false,
       routes: [
         '/',
-        '/fr/',
-        '/voice-dictation-mac/',
-        '/fr/dictee-vocale-mac/',
-        '/privacy/',
-        '/fr/confidentialite/',
-        '/download/',
-        '/fr/telecharger/',
+        '/macos/',
+        '/iphone/',
+        '/fonctionnalites/nettoyage-du-texte/',
+        '/fonctionnalites/confidentialite/',
+        '/fonctionnalites/toutes-les-applications/',
+        '/cas-usage/developpeurs/',
+        '/cas-usage/professionnels/',
+        '/comparatifs/dictee-apple/',
+        '/comparatifs/wispr-flow/',
+        '/guides/dictee-vocale-mac/',
+        '/guides/dictee-hors-ligne/',
+        '/tarifs/',
+        '/confidentialite/',
+        '/securite/',
+        '/telecharger/',
+        '/aide/',
+        '/changelog/',
+        '/en/',
+        '/en/voice-dictation-mac/',
+        '/en/privacy/',
+        '/en/download/',
         '/404'
       ]
     }
@@ -61,7 +80,7 @@ export default defineNuxtConfig({
   },
 
   i18n: {
-    defaultLocale: 'en',
+    defaultLocale: 'fr',
     strategy: 'prefix_except_default',
     // Keep both localized routes directly testable while the site is being built.
     detectBrowserLanguage: false,

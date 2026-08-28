@@ -5,7 +5,7 @@ definePageMeta({
   i18n: {
     paths: {
       en: '/voice-dictation-mac/',
-      fr: '/dictee-vocale-mac/'
+      fr: '/macos/'
     }
   }
 })

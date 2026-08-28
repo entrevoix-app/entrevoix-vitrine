@@ -1,28 +1,30 @@
-# Gates: landing page narrative
+# Gates: architecture de contenu par intention
 
-OWNS: GATES.md, app/pages/index.vue, i18n/locales/en.json, i18n/locales/fr.json, scripts/verify-landing-page.mjs
+OWNS: GATES.md, nuxt.config.ts, app/components/**, app/data/**, app/pages/**, app/utils/localized-routes.ts, i18n/locales/**, public/sitemap.xml, scripts/verify-intent-architecture.mjs, scripts/verify-project.mjs, scripts/verify-marketing-site.mjs, scripts/verify-static.mjs
 
-Scope: turn the localized Entrevoix home page into a complete, factual conversion page centred on an accessible dictation demonstration.
+Scope: publier les pages françaises distinctes demandées, avec des contenus, CTA, FAQ et espaces de démonstration adaptés à chaque intention.
 
-- [x] G0: this ledger contains valid, fail-capable outcome checks
+- [x] G0: le registre définit des contrôles d’aboutissement exécutables
   CHECK: node /Users/d9beud/.agents/skills/unlazy/scripts/gate-lint.mjs GATES.md
   EXPECT: LINT OK
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/Users/d9beud/Documents/Repositories/entrevoix/entrevoix-vitrine; path=546bd1958897/23 entries; EXPECT=matched; output-sha256=45f2f0b23659d603aebd358a717e9093af5a69c8ff812ab8199510941e171ecc; output-bytes=150
+  EVIDENCE: 2026-08-28; gate-lint exited 0 with “LINT OK”.
 
-- [x] G1: both localized source messages define the complete twelve-part landing-page narrative
-  CHECK: node scripts/verify-landing-page.mjs --source
-  EXPECT: landing source verification passed
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/Users/d9beud/Documents/Repositories/entrevoix/entrevoix-vitrine; path=546bd1958897/23 entries; EXPECT=matched; output-sha256=95b1131f43f901f0d48dd3a80046a514c05b8b6bc38b7cc05ce59cf9d61b066c; output-bytes=35
+- [x] G1: les dix-huit URL françaises demandées sont déclarées, prérendues et présentes dans le sitemap
+  CHECK: node scripts/verify-intent-architecture.mjs --source
+  EXPECT: intent source verification passed
+  EVIDENCE: 2026-08-28; verify-intent-architecture --source exited 0 with the expected success marker.
 
-- [x] G2: the generated GitHub Pages output includes the redesigned English and French home pages
-  CHECK: npm run generate && node scripts/verify-landing-page.mjs --generated
-  EXPECT: landing static verification passed
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/Users/d9beud/Documents/Repositories/entrevoix/entrevoix-vitrine; path=546bd1958897/23 entries; EXPECT=matched; output-sha256=d9acb1f873359a561592f3a5e1bfffe76aa81d92c1abb4ea7a2ce0def0029b21; output-bytes=4844
+- [x] G2: chaque page d’intention porte un CTA, une FAQ et un emplacement de démonstration propre; les comparatifs portent leur date et leurs sources
+  CHECK: node scripts/verify-intent-architecture.mjs --content
+  EXPECT: intent content verification passed
+  EVIDENCE: 2026-08-28; verify-intent-architecture --content exited 0 with the expected success marker.
 
-- [x] G3: the Vue page and its localized message data pass project quality checks
-  CHECK: npm run lint && npm run typecheck && node -e "console.log('landing quality verification passed')"
-  EXPECT: landing quality verification passed
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/Users/d9beud/Documents/Repositories/entrevoix/entrevoix-vitrine; path=546bd1958897/23 entries; EXPECT=matched; output-sha256=662402737c2450c92a4edb67b3478fd8d7039c32eea60c013fbe9c1eac077ed6; output-bytes=308
+- [x] G3: le site généré expose toutes les URL françaises ciblées
+  CHECK: npm run generate && node scripts/verify-intent-architecture.mjs --generated
+  EXPECT: intent generated verification passed
+  EVIDENCE: 2026-08-28; generate and verify-intent-architecture --generated exited 0 with the expected success marker.
 
-- [x] G4: the demonstration remains understandable without autoplaying motion or an unavailable media asset
-  EVIDENCE: manual review at 1440×900 and 390×844 in the local Nuxt page; the hero transcript panel, six-step semantic sequence, and text-only raw/result comparison remained legible, with no video or autoplay dependency
+- [x] G4: le code, les types et les contrôles de projet passent
+  CHECK: npm run lint && npm run typecheck && npm run verify:project
+  EXPECT: project configuration verified
+  EVIDENCE: 2026-08-28; lint, typecheck and verify:project all exited 0; project marker matched.

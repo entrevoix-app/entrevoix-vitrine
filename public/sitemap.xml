@@ -1,11 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://entrevoix-app.github.io/entrevoix-vitrine/</loc></url>
-  <url><loc>https://entrevoix-app.github.io/entrevoix-vitrine/fr/</loc></url>
-  <url><loc>https://entrevoix-app.github.io/entrevoix-vitrine/voice-dictation-mac/</loc></url>
-  <url><loc>https://entrevoix-app.github.io/entrevoix-vitrine/fr/dictee-vocale-mac/</loc></url>
-  <url><loc>https://entrevoix-app.github.io/entrevoix-vitrine/privacy/</loc></url>
-  <url><loc>https://entrevoix-app.github.io/entrevoix-vitrine/fr/confidentialite/</loc></url>
-  <url><loc>https://entrevoix-app.github.io/entrevoix-vitrine/download/</loc></url>
-  <url><loc>https://entrevoix-app.github.io/entrevoix-vitrine/fr/telecharger/</loc></url>
+  <url><loc>https://entrevoix-app.github.io/entrevoix-vitrine/macos/</loc></url>
+  <url><loc>https://entrevoix-app.github.io/entrevoix-vitrine/iphone/</loc></url>
+  <url><loc>https://entrevoix-app.github.io/entrevoix-vitrine/fonctionnalites/nettoyage-du-texte/</loc></url>
+  <url><loc>https://entrevoix-app.github.io/entrevoix-vitrine/fonctionnalites/confidentialite/</loc></url>
+  <url><loc>https://entrevoix-app.github.io/entrevoix-vitrine/fonctionnalites/toutes-les-applications/</loc></url>
+  <url><loc>https://entrevoix-app.github.io/entrevoix-vitrine/cas-usage/developpeurs/</loc></url>
+  <url><loc>https://entrevoix-app.github.io/entrevoix-vitrine/cas-usage/professionnels/</loc></url>
+  <url><loc>https://entrevoix-app.github.io/entrevoix-vitrine/comparatifs/dictee-apple/</loc></url>
+  <url><loc>https://entrevoix-app.github.io/entrevoix-vitrine/comparatifs/wispr-flow/</loc></url>
+  <url><loc>https://entrevoix-app.github.io/entrevoix-vitrine/guides/dictee-vocale-mac/</loc></url>
+  <url><loc>https://entrevoix-app.github.io/entrevoix-vitrine/guides/dictee-hors-ligne/</loc></url>
+  <url><loc>https://entrevoix-app.github.io/entrevoix-vitrine/tarifs/</loc></url>
+  <url><loc>https://entrevoix-app.github.io/entrevoix-vitrine/confidentialite/</loc></url>
+  <url><loc>https://entrevoix-app.github.io/entrevoix-vitrine/securite/</loc></url>
+  <url><loc>https://entrevoix-app.github.io/entrevoix-vitrine/telecharger/</loc></url>
+  <url><loc>https://entrevoix-app.github.io/entrevoix-vitrine/aide/</loc></url>
+  <url><loc>https://entrevoix-app.github.io/entrevoix-vitrine/changelog/</loc></url>
 </urlset>

@@ -22,13 +22,14 @@ npm run verify:static
 npm run preview
 ```
 
-The English site is served at `/`; its French equivalent is at `/fr/`. Both
-URLs always return a stable language: there is no browser-language redirect.
+Le site français est servi à la racine (`/`) et la version anglaise est
+préfixée par `/en/`. Il n’y a pas de redirection selon la langue du navigateur.
 
 ## Localized routes and SEO
 
-English is the default international version and remains at the root. French
-routes use the `/fr/` prefix. The stable route mapping lives in
+French is the default public version and uses the requested unprefixed route
+tree (`/macos/`, `/fonctionnalites/.../`, `/comparatifs/.../`). The core English
+pages are available under `/en/`. The stable route mapping lives in
 `app/utils/localized-routes.ts`; use it for language selectors rather than
 deriving a URL by string replacement. This prevents translated slugs from
 breaking page-to-page language switching as the site gains new pages.
@@ -38,12 +39,13 @@ Every localized page must have a self-referencing canonical plus reciprocal
 URLs use the production GitHub Pages URL so generated pages have one
 unambiguous, indexable address per language.
 
-The public journey has four localized page pairs: the home page, a targeted
-macOS dictation page, a privacy proof page, and a download/onboarding page.
-The latter sends visitors to the current GitHub Release and explains that
-release download counts are aggregate while the app itself deliberately has no
-usage telemetry. Keep `public/sitemap.xml`, `public/robots.txt`, the localized
-route map, and `scripts/verify-marketing-site.mjs` aligned when adding a page.
+The French public journey has dedicated pages for platforms, features, use
+cases, comparisons, guides, pricing, privacy, security, help, and changelog.
+Content for the intent pages lives in `app/data/intent-pages.ts`; every page
+must retain a specific CTA, FAQ, and demonstration placeholder until a real,
+verifiable demonstration is available. Keep `public/sitemap.xml`,
+`public/robots.txt`, the route map, and `scripts/verify-intent-architecture.mjs`
+aligned when adding a page.
 
 ## Release and deployment
 
