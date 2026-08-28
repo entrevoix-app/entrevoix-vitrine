@@ -5,7 +5,7 @@ const { t, locale } = useI18n()
 const appBaseURL = useRuntimeConfig().app.baseURL
 const isFrench = computed(() => locale.value === 'fr')
 const currentLocale = computed<LocaleCode>(() => isFrench.value ? 'fr' : 'en')
-const logoPath = `${appBaseURL}entrevoix-waveform.png`
+const logoPath = `${appBaseURL}entrevoix-waveform-64.png`
 const englishPath = getLocalizedAppPath('home', 'en', appBaseURL)
 const frenchPath = getLocalizedAppPath('home', 'fr', appBaseURL)
 const normalizedBaseURL = appBaseURL.endsWith('/') ? appBaseURL.slice(0, -1) : appBaseURL

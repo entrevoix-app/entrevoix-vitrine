@@ -21,6 +21,8 @@ const assertions = [
   nuxtConfig.includes('defaultLocale: \'en\''),
   nuxtConfig.includes('strategy: \'prefix_except_default\''),
   nuxtConfig.includes('detectBrowserLanguage: false'),
+  nuxtConfig.includes('noScripts: true'),
+  nuxtConfig.includes('componentDetection: true'),
   nuxtConfig.includes('\'/entrevoix-vitrine/\''),
   robots.includes('User-agent: OAI-SearchBot\nAllow: /'),
   robots.includes('User-agent: GPTBot\nDisallow: /'),

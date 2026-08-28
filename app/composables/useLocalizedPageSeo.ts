@@ -19,7 +19,7 @@ export function useLocalizedPageSeo({ route, title, description }: LocalizedPage
   useHead(() => ({
     htmlAttrs: { lang: locale.value },
     link: [
-      { rel: 'icon', type: 'image/png', href: `${appBaseURL}entrevoix-waveform.png` },
+      { rel: 'icon', type: 'image/png', href: `${appBaseURL}entrevoix-waveform-64.png` },
       { rel: 'canonical', href: canonicalUrl.value },
       { rel: 'alternate', hreflang: 'en', href: getLocalizedCanonicalUrl(route, 'en', siteUrl) },
       { rel: 'alternate', hreflang: 'fr', href: getLocalizedCanonicalUrl(route, 'fr', siteUrl) },

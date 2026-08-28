@@ -13,6 +13,12 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
+  ui: {
+    experimental: {
+      componentDetection: true
+    }
+  },
+
   runtimeConfig: {
     public: {
       siteUrl: 'https://entrevoix-app.github.io/entrevoix-vitrine'
@@ -31,6 +37,10 @@ export default defineNuxtConfig({
     '/aide/': { prerender: true },
     '/changelog/': { prerender: true },
     '/404': { prerender: true }
+  },
+
+  features: {
+    noScripts: true
   },
 
   compatibilityDate: '2026-08-27',

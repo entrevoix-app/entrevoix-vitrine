@@ -1,6 +1,19 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 
+:root {
+  --ui-primary: #1d4ed8;
+  --ui-text-muted: var(--ui-color-neutral-600);
+}
+
+.dark {
+  --ui-primary: #93c5fd;
+}
+
+.dark .bg-primary {
+  background-color: #1d4ed8;
+}
+
 html {
   scroll-behavior: smooth;
 }

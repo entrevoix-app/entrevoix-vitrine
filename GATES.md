@@ -1,30 +1,23 @@
-# Gates: socle SEO on-page, technique et GEO
+# Gates: corrections Lighthouse
 
-OWNS: GATES.md, nuxt.config.ts, app/components/**, app/composables/**, app/data/**, app/pages/**, app/utils/**, public/robots.txt, public/sitemap.xml, scripts/verify-marketing-site.mjs, scripts/verify-static.mjs, scripts/verify-project.mjs
+OWNS: GATES.md, nuxt.config.ts, app/assets/css/**, app/components/**, app/pages/**, public/entrevoix-waveform-64.png, scripts/verify-static.mjs, scripts/verify-project.mjs
 
-Scope: rendre le site statique localisé techniquement indexable, sémantiquement complet et honnête pour les moteurs de recherche classiques et génératifs.
+Scope: corriger les défauts de contraste et réduire les ressources inutiles révélés par l’audit Lighthouse mobile de la page d’accueil.
 
 - [x] G0: le registre définit des contrôles d’aboutissement exécutables
   CHECK: node /Users/d9beud/.agents/skills/unlazy/scripts/gate-lint.mjs GATES.md
   EXPECT: LINT OK
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/Users/d9beud/Documents/Repositories/entrevoix/entrevoix-vitrine; path=67c59ddb66ed/23 entries; EXPECT=matched; output-sha256=48630b7361dd44ee870917b12c3d19b9d7bdea738aaca16bb04d4cab83b772d2; output-bytes=8
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/Users/d9beud/Documents/Repositories/entrevoix/entrevoix-vitrine; path=67c59ddb66ed/23 entries; EXPECT=matched; output-sha256=651d376da9258c7361dab6eab597e455ed92b643c016b570616cfda581c35ce9; output-bytes=150
 
-- [x] G1: les pages principales portent des métadonnées localisées cohérentes, une canonique et des alternates hreflang réciproques
-  CHECK: node scripts/verify-marketing-site.mjs --source
-  EXPECT: marketing source verification passed
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/Users/d9beud/Documents/Repositories/entrevoix/entrevoix-vitrine; path=67c59ddb66ed/23 entries; EXPECT=matched; output-sha256=f75c61c86c1ba172e9ca745a9ffb463fd8060fcd72992631dbf7438f8dfb880c; output-bytes=37
+- [x] G1: les contrôles Lighthouse de contraste ne signalent plus la page d’accueil
+  EVIDENCE: Lighthouse 13.4.1 dans Chrome, accueil local en profil mobile : accessibilité 100 et aucun audit de contraste en échec ; profil desktop : accessibilité 100.
 
-- [x] G2: le robots.txt autorise l’indexation recherchée tout en séparant OAI-SearchBot et GPTBot, et le sitemap énumère les URL canoniques localisées
-  CHECK: node scripts/verify-project.mjs
-  EXPECT: project configuration verified
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/Users/d9beud/Documents/Repositories/entrevoix/entrevoix-vitrine; path=67c59ddb66ed/23 entries; EXPECT=matched; output-sha256=2afa9d40c6a33080f7a84558066058c5c36d5286cb35db17f0096b636885dae8; output-bytes=31
-
-- [x] G3: le site pré-rendu contient le contenu et les données structurées essentiels sans nécessiter une interaction JavaScript
-  CHECK: npm run generate && npm run verify:static
+- [x] G2: le site généré ne charge aucun script client, limite sa feuille de style et emploie une image compacte pour le logo de navigation
+  CHECK: npm run generate && node scripts/verify-static.mjs
   EXPECT: static site verification passed
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/Users/d9beud/Documents/Repositories/entrevoix/entrevoix-vitrine; path=67c59ddb66ed/23 entries; EXPECT=matched; output-sha256=49a2fac67b9993fd9003da9bc3a7acaec51328f505d7fa424ddf82ddab505e3d; output-bytes=11664
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/Users/d9beud/Documents/Repositories/entrevoix/entrevoix-vitrine; path=67c59ddb66ed/23 entries; EXPECT=matched; output-sha256=232e17f9f3e20be3684b9d3717be7a93ea568d9a32ced0504684425166706b34; output-bytes=11677
 
-- [x] G4: les vérifications de style, de types et de configuration restent vertes
+- [x] G3: les vérifications de style, de types et de configuration restent vertes
   CHECK: npm run lint && npm run typecheck && npm run verify:project
   EXPECT: project configuration verified
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/Users/d9beud/Documents/Repositories/entrevoix/entrevoix-vitrine; path=67c59ddb66ed/23 entries; EXPECT=matched; output-sha256=df5810e1e1a55ea1168170880da256869ec46c6f3bb37eaabe2f39ea7d6f37fd; output-bytes=356
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/Users/d9beud/Documents/Repositories/entrevoix/entrevoix-vitrine; path=67c59ddb66ed/23 entries; EXPECT=matched; output-sha256=06ec036801a31fae3b41bdf9bcdfcc348902efed79b73f55cc18c5d74f8435bc; output-bytes=423

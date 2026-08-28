@@ -264,7 +264,7 @@ useLocalizedPageSeo({
                   </p>
                 </div>
                 <div class="rounded-2xl bg-primary p-5 text-white">
-                  <p class="text-xs font-bold tracking-wider text-primary-100 uppercase">
+                  <p class="text-xs font-bold tracking-wider text-white/90 uppercase">
                     {{ t('landing.demo.resultLabel') }}
                   </p>
                   <p class="mt-4 whitespace-pre-line leading-7">
@@ -585,7 +585,7 @@ useLocalizedPageSeo({
                 <h2 class="text-3xl font-semibold tracking-tight sm:text-4xl">
                   {{ t('finalCta.title') }}
                 </h2>
-                <p class="mt-4 max-w-2xl leading-7 text-primary-100">
+                <p class="mt-4 max-w-2xl leading-7 text-white/90">
                   {{ t('finalCta.description') }}
                 </p>
               </div>
